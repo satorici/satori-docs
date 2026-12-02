@@ -38,6 +38,9 @@ next:
 | `clean_scan` | Delete a scan's non-RUNNING reports; does not delete the scan job |
 | `list_monitors` | Monitor jobs with their schedule `expression` |
 | `create_monitor` | Schedule a playbook (`playbook_path`, `playbook_yaml` or `playbook_uri`) with `expression` `rate(...)` or `cron(...)` (UTC), else the playbook's `settings.monitor`/`rate`/`cron`; only when asked |
+| `pause_monitor` | Pause a `RUNNING` monitor (no scheduled runs until `resume_monitor`) |
+| `resume_monitor` | Resume a `PAUSED` monitor |
+| `stop_monitor` | Cancel a monitor for good; it cannot be resumed |
 | `clean_monitor` | Delete a monitor's non-RUNNING reports; does not delete the monitor job |
 | `list_findings` | Findings, filtered by `execution_id`, severity (0-5 or names), `status`, `exploitability`, `source` (ASSERT or TOOL), `reported` (a report published to GitHub or not) and `public_repository` (`true` leaves out findings with no repository). Lists the active organization's findings, or only your own on a personal account. Each row carries its `repository` and `reported` |
 | `get_finding` | Details of one finding plus its recent timeline |
@@ -92,7 +95,7 @@ next:
 | `stop_ssh_session` | Stop a session and release its container (async; poll with `get_ssh_session` until `FINISHED`) |
 | `ssh_into_execution` | Short-lived (5 min) SSH credentials for a **RUNNING** execution; MCP cannot host a TTY — give them to the user (`satori-v2 shell <id>`) |
 
-All responses are size-capped. Prefer `get_execution_output` with a `test` filter (for example `cmd.0`) instead of requesting full logs. Tools that change shared state (`update_finding_status`, `update_finding`, `add_finding_comment`, `edit_finding_comment`, `delete_finding_comment`, `analyze_finding`, `analyze_execution`, `generate_finding_fix`, `open_finding_fix_pull_request`, `create_security_advisory`, `publish_security_advisory`, `publish_issue`, `update_advisory_visibility`, `delete_security_advisory`, `stop_scan`, `pause_scan`, `resume_scan`, `clean_scan`, `clean_monitor`, `delete_job`, `delete_execution`, `delete_executions`, `update_execution_visibility`, `stop_run`, `stop_all_runs`, `create_monitor`, `update_advisory`, `save_parameter`, `save_secret`, `delete_parameter`, `delete_secret`, and the organization tools that create, rename, delete or change members) are meant to be used only when you ask for them. Always call `stop_ssh_session` when a sandbox is no longer needed.
+All responses are size-capped. Prefer `get_execution_output` with a `test` filter (for example `cmd.0`) instead of requesting full logs. Tools that change shared state (`update_finding_status`, `update_finding`, `add_finding_comment`, `edit_finding_comment`, `delete_finding_comment`, `analyze_finding`, `analyze_execution`, `generate_finding_fix`, `open_finding_fix_pull_request`, `create_security_advisory`, `publish_security_advisory`, `publish_issue`, `update_advisory_visibility`, `delete_security_advisory`, `stop_scan`, `pause_scan`, `resume_scan`, `clean_scan`, `pause_monitor`, `resume_monitor`, `stop_monitor`, `clean_monitor`, `delete_job`, `delete_execution`, `delete_executions`, `update_execution_visibility`, `stop_run`, `stop_all_runs`, `create_monitor`, `update_advisory`, `save_parameter`, `save_secret`, `delete_parameter`, `delete_secret`, and the organization tools that create, rename, delete or change members) are meant to be used only when you ask for them. Always call `stop_ssh_session` when a sandbox is no longer needed.
 
 ### AI analysis notes
 
