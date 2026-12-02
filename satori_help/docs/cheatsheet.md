@@ -479,6 +479,21 @@ Saved values are applied to every new job (`run`, `scan`, monitors). Precedence:
 | `satori-v2 secrets unset NAME` | Delete a saved secret |
 | `--repo owner/repo` | On any of the above: the values of one repository instead of yours |
 
+## Webhooks
+
+A `to=webhook://NAME` notify rule sends a signed JSON event to a saved webhook. See [Webhooks](/notifications.md#webhooks).
+
+| Command | Description |
+| --- | --- |
+| `satori-v2 webhook list` | List the saved webhooks |
+| `satori-v2 webhook add NAME URL` | Save a webhook; prints its signing secret once |
+| `satori-v2 webhook add NAME URL --header 'NAME: VALUE'` | Send a header with every delivery (repeatable; `--header NAME` asks for the value) |
+| `satori-v2 webhook add NAME URL --wrap FIELD` | Send the event as a JSON string in `FIELD` |
+| `satori-v2 webhook add NAME URL --include findings` | Add the findings to `execution.finished` |
+| `satori-v2 webhook test NAME` | Send a test event and print the answer |
+| `satori-v2 webhook rotate NAME` | Replace the signing secret |
+| `satori-v2 webhook remove NAME` | Delete a webhook |
+
 ## Settings
 
 Personal account settings via `GET` / `PATCH /settings` (GitHub PAT, AI, notification defaults).

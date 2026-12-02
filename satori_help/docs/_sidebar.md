@@ -38,6 +38,7 @@
   * [Discord](/notifications.md#discord)
   * [Email](/notifications.md#email)
   * [Telegram](/notifications.md#telegram)
+  * [Webhooks](/notifications.md#webhooks)
   * [Datadog](/notifications.md#datadog)
 * [Repositories](/repo.md)
 * [Issues](/issues.md)

@@ -100,6 +100,7 @@ export default defineConfig({
                     { text: "Discord", link: "/notifications#discord" },
                     { text: "Email", link: "/notifications#email" },
                     { text: "Telegram", link: "/notifications#telegram" },
+                    { text: "Webhooks", link: "/notifications#webhooks" },
                     { text: "Datadog", link: "/notifications#datadog" },
                 ],
             },

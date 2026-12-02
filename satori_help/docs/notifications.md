@@ -8,6 +8,7 @@ Our flexible notification system ensures that your team stays informed about the
 - [Discord](#discord)
 - [Email](#email)
 - [Telegram](#telegram)
+- [Webhooks](#webhooks), for other systems: agents, automation tools and your own services
 - [Datadog](#datadog)
 
 You can define the specific conditions under which you wish to receive updates—whether on test failures, successes, or both.
@@ -169,9 +170,10 @@ Named severities (case-insensitive): `info`, `low`, `medium`, `high`, `critical`
 | Email | `email://user@example.com` | Sent from `info@satori.ci` via Satori's Gmail integration. **Sending is supported.** |
 | Discord | `discord://CHANNEL_ID` or `discord://GUILD/CHANNEL_ID` | Channel ID from Discord Developer Mode. Invite the Satori bot to the server/channel (see [Discord](#discord)). **Sending is supported.** |
 | Telegram | `telegram://CHAT_ID` or `telegram://bot:chat` | Chat/channel ID (often negative, e.g. `-15050500050`). Invite `@satori_ci_bot` (see [Telegram](#telegram)). **Sending is supported.** |
+| Webhook | `webhook://NAME` | `NAME` is a webhook saved with `satori-v2 webhook add` (see [Webhooks](#webhooks)). The rule holds no URL and no key. Not available in `search --notify`. |
 | Short form | `slack`, `email`, `discord`, `telegram`, `default`, or empty `scheme://` | Expanded from the user's `PATCH /settings` `notify` defaults at send time. |
 
-Multiple rules are allowed. Matching Slack, email, Discord, and Telegram destinations are notified at the end of each finished execution (and on issue-status events when `watch` includes `issue-status`). Messages include pass/fail, fail counts, severity summary, and links to the job and report on `https://dashboard.satori.ci`.
+Multiple rules are allowed. Matching Slack, email, Discord, Telegram and webhook destinations are notified at the end of each finished execution (and on issue-status events when `watch` includes `issue-status`). Messages include pass/fail, fail counts, severity summary, and links to the job and report on `https://dashboard.satori.ci`.
 
 ### Example
 
@@ -288,7 +290,7 @@ satori-v2 run ./ \
   --notify 'watch=issue-status,severity=blocker,critical,high,result=fail,to=slack://T00000000:C00000000'
 ```
 
-`--notify` is not sent for a repository run (`--repo`, or an `owner/repo` source) or when the playbook creates a monitor. In those cases the flag is ignored without an error and the playbook's `settings.notify` rules are not replaced.
+`--notify` is not sent for a repository run (`--repo`, or an `owner/repo` source) or when the playbook creates a monitor. In those cases the command fails with a usage error before creating anything.
 
 See also [Run command options](modes/run.md#execution-environment).
 
@@ -386,6 +388,163 @@ You can also configure a default channel:
 ```sh
 satori-v2 settings telegram CHANNEL_ID
 ```
+
+### Webhooks
+
+A webhook sends a JSON event to a URL of yours when a rule matches, so that another system can react: an agent, an automation tool such as n8n, or your own service. You save the webhook once, with the headers its receiver asks for, and rules refer to it by name.
+
+```sh
+satori-v2 webhook add grok https://example.com/hooks/satori \
+  --header 'Authorization: Bearer KEY'
+```
+
+```yml
+settings:
+  notify:
+    - result: fail
+      severity: [high, critical]
+      to: webhook://grok
+```
+
+The playbook only has the name, so it can be committed. The URL and the headers stay in your account, and header values can't be read back.
+
+| Command | Description |
+| --- | --- |
+| `satori-v2 webhook list` | List the saved webhooks (header names only) |
+| `satori-v2 webhook add NAME URL` | Save a webhook, or replace everything but its signing secret |
+| `satori-v2 webhook test NAME` | Send a `webhook.test` event now and print what the receiver answered |
+| `satori-v2 webhook rotate NAME` | Replace the signing secret and print the new one |
+| `satori-v2 webhook remove NAME` | Delete a webhook |
+
+All of them accept `--json`. `webhook test` exits with 1 when the event was not accepted.
+
+Options of `webhook add`:
+
+| Option | Description |
+| --- | --- |
+| `--header 'NAME: VALUE'` | Header sent with every delivery (repeatable, up to 10). With only `--header NAME` the CLI asks for the value without echoing it, which keeps it out of the shell history. |
+| `--wrap FIELD` | Send `{"FIELD": "<the event as a JSON string>"}` instead of the event, for a receiver that only takes one field. The signature covers what is sent. |
+| `--include findings` | Add the findings to `execution.finished` (see below). |
+
+`NAME` is 1 to 63 lowercase letters, digits, `-` and `_`. The URL must be `https`, without credentials in it, and point to a public address. An account has up to 20 webhooks.
+
+Webhooks belong to the account you act on. In an [organization](organizations.md) every member sees them, tests them and uses them in rules, and only an `OWNER` or `ADMIN` adds, replaces, rotates or removes them. A rule uses the webhooks of the account its job runs in, and a rule that names a webhook that doesn't exist there is skipped.
+
+#### Events
+
+Every delivery is a `POST` with this body, and the event type in the `X-Satori-Event` header as well:
+
+```json
+{
+  "type": "execution.finished",
+  "timestamp": "2026-12-02T14:00:00Z",
+  "data": { "summary": "Execution failed on owner/repo: 3 fails (1 critical, 2 high)" }
+}
+```
+
+`data.summary` is one line that a person or a model can read as is. New fields may be added to `data` over time.
+
+| Type | Sent when |
+| --- | --- |
+| `execution.finished` | An execution finished and the rule matches |
+| `issue.status_changed` | An issue became a True Positive (`TP`) and the rule has `watch: [issue-status]` (see [Watching issue status](#watching-issue-status)) |
+| `webhook.test` | You ran `satori-v2 webhook test NAME` |
+
+`execution.finished`:
+
+```json
+{
+  "summary": "Execution failed on owner/repo: 3 fails (1 critical, 2 high)",
+  "execution": { "id": "V1StGXR8Z5jdHi6BmyT2k", "url": "https://dashboard.satori.ci/reports/V1StGXR8Z5jdHi6BmyT2k" },
+  "job": { "id": "Xk3pR9sT2vWq7LmN4bH8j", "type": "RUN", "url": "https://dashboard.satori.ci/jobs/Xk3pR9sT2vWq7LmN4bH8j" },
+  "repository": "owner/repo",
+  "result": "fail",
+  "fails": 3,
+  "severities": { "critical": 1, "high": 2 }
+}
+```
+
+`repository` is `null` when the execution ran on none. `job.type` is `RUN`, `SCAN`, `MONITOR` or `GITHUB`. With `--include findings` there are two more fields: `findings`, the first 100 by severity, and `findings_total`:
+
+```json
+{
+  "findings_total": 2,
+  "findings": [
+    { "title": "sql-injection", "severity": "critical", "path": "app/db.py", "start_line": 12, "end_line": 14, "message": "User input reaches the query" },
+    { "title": "login", "severity": "high", "path": null, "start_line": null, "end_line": null, "message": "1 failed assert(s)" }
+  ]
+}
+```
+
+Without it the event has no findings: the receiver gets the report with the execution `id`, for example through the [MCP server](modes/mcp.md).
+
+`issue.status_changed`:
+
+```json
+{
+  "summary": "Issue status changed: sql-injection OPEN → TP on owner/repo",
+  "issue": { "id": "Qw7LmN4bH8jXk3pR9sT2v", "title": "sql-injection", "severity": "high", "source": "TOOL", "fingerprint": "9f2c..." },
+  "old_status": "OPEN",
+  "new_status": "TP",
+  "execution": { "id": "V1StGXR8Z5jdHi6BmyT2k", "url": "https://dashboard.satori.ci/reports/V1StGXR8Z5jdHi6BmyT2k" },
+  "repository": "owner/repo"
+}
+```
+
+`webhook.test` has `summary` and `webhook`, the name.
+
+#### Verifying the signature
+
+`webhook add` prints a signing secret (`whsec_...`) once, when the webhook is created. Every delivery is signed with it following [Standard Webhooks](https://www.standardwebhooks.com), in three headers:
+
+| Header | Value |
+| --- | --- |
+| `webhook-id` | ID of the message, the same when a delivery is retried |
+| `webhook-timestamp` | Seconds since the epoch when it was sent |
+| `webhook-signature` | `v1,` and the base64 HMAC-SHA256 of `{webhook-id}.{webhook-timestamp}.{body}` |
+
+The key of the HMAC is the secret without `whsec_`, base64-decoded. Verify against the body exactly as received, before parsing it. The Standard Webhooks libraries do all of it:
+
+```python
+from standardwebhooks import Webhook
+
+event = Webhook("whsec_...").verify(request_body, request_headers)  # raises if invalid
+```
+
+A receiver that can't verify signatures ignores these headers and relies on the header you saved, such as `Authorization`. If the secret leaks, `satori-v2 webhook rotate NAME` replaces it at once.
+
+#### Delivery
+
+- A `2xx` answer means the event was accepted. Redirects are not followed.
+- The receiver has 8 seconds to answer. After a connection error, a `429` or a `5xx`, the delivery is retried once; any other answer is final.
+- Events are not queued or replayed: an event that was not accepted is lost.
+- Your headers are sent as saved. `Host`, `Content-Type`, `Content-Length`, `Transfer-Encoding`, `Connection`, `X-Satori-Event` and `webhook-*` are set by Satori and can't be saved.
+
+#### Examples
+
+An agent that takes a bearer key and any JSON, such as a Grok Bot routine with a webhook trigger:
+
+```sh
+satori-v2 webhook add grok ROUTINE-URL --header 'Authorization: Bearer KEY'
+```
+
+n8n, with a Webhook node that uses header authentication:
+
+```sh
+satori-v2 webhook add n8n https://n8n.example.com/webhook/satori --header 'X-Api-Key: KEY'
+```
+
+A Claude Code scheduled task with an API trigger. It only reads the `text` field, as plain text, hence `--wrap text`:
+
+```sh
+satori-v2 webhook add claude https://api.anthropic.com/v1/claude_code/routines/TRIGGER-ID/fire \
+  --header Authorization \
+  --header 'anthropic-beta: experimental-cc-routine-2026-04-01' \
+  --header 'anthropic-version: 2023-06-01' \
+  --wrap text
+```
+
+Agents usually limit how many runs a webhook starts per hour, so point them at rules with `result: fail` and a `severity`, not at every execution.
 
 ### Datadog
 

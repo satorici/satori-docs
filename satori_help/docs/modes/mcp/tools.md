@@ -76,6 +76,11 @@ next:
 | `save_secret` | Save an encrypted secret added to every new job, read as `${{NAME}}` (not sent to `run_local`); only when asked |
 | `delete_parameter` | Delete a saved parameter (`repository` selects the scope); only when asked |
 | `delete_secret` | Delete a saved secret (`repository` selects the scope); only when asked |
+| `list_webhooks` | Saved [webhooks](../../notifications.md#webhooks): name, URL, header names, `wrap` and `include_findings` |
+| `save_webhook` | Save a webhook for `webhook://NAME` notify rules, or replace everything but its signing secret; returns the secret once when it creates one; only when asked |
+| `test_webhook` | Send a `webhook.test` event and return the receiver's status; only when asked |
+| `rotate_webhook_secret` | Replace a webhook's signing secret and return the new one once; only when asked |
+| `delete_webhook` | Delete a saved webhook; only when asked |
 | `list_organizations` | Organizations you belong to (id, name, plan, your role) and the active one |
 | `get_organization` | Name, plan and your role in an organization |
 | `use_organization` | Make every tool act on an organization (saved to the CLI config, like `satori-v2 organization ID use`) |
@@ -95,7 +100,7 @@ next:
 | `stop_ssh_session` | Stop a session and release its container (async; poll with `get_ssh_session` until `FINISHED`) |
 | `ssh_into_execution` | Short-lived (5 min) SSH credentials for a **RUNNING** execution; MCP cannot host a TTY — give them to the user (`satori-v2 shell <id>`) |
 
-All responses are size-capped. Prefer `get_execution_output` with a `test` filter (for example `cmd.0`) instead of requesting full logs. Tools that change shared state (`update_finding_status`, `update_finding`, `add_finding_comment`, `edit_finding_comment`, `delete_finding_comment`, `analyze_finding`, `analyze_execution`, `generate_finding_fix`, `open_finding_fix_pull_request`, `create_security_advisory`, `publish_security_advisory`, `publish_issue`, `update_advisory_visibility`, `delete_security_advisory`, `stop_scan`, `pause_scan`, `resume_scan`, `clean_scan`, `pause_monitor`, `resume_monitor`, `stop_monitor`, `clean_monitor`, `delete_job`, `delete_execution`, `delete_executions`, `update_execution_visibility`, `stop_run`, `stop_all_runs`, `create_monitor`, `update_advisory`, `save_parameter`, `save_secret`, `delete_parameter`, `delete_secret`, and the organization tools that create, rename, delete or change members) are meant to be used only when you ask for them. Always call `stop_ssh_session` when a sandbox is no longer needed.
+All responses are size-capped. Prefer `get_execution_output` with a `test` filter (for example `cmd.0`) instead of requesting full logs. Tools that change shared state (`update_finding_status`, `update_finding`, `add_finding_comment`, `edit_finding_comment`, `delete_finding_comment`, `analyze_finding`, `analyze_execution`, `generate_finding_fix`, `open_finding_fix_pull_request`, `create_security_advisory`, `publish_security_advisory`, `publish_issue`, `update_advisory_visibility`, `delete_security_advisory`, `stop_scan`, `pause_scan`, `resume_scan`, `clean_scan`, `pause_monitor`, `resume_monitor`, `stop_monitor`, `clean_monitor`, `delete_job`, `delete_execution`, `delete_executions`, `update_execution_visibility`, `stop_run`, `stop_all_runs`, `create_monitor`, `update_advisory`, `save_parameter`, `save_secret`, `delete_parameter`, `delete_secret`, `save_webhook`, `test_webhook`, `rotate_webhook_secret`, `delete_webhook`, and the organization tools that create, rename, delete or change members) are meant to be used only when you ask for them. Always call `stop_ssh_session` when a sandbox is no longer needed.
 
 ### AI analysis notes
 
@@ -119,7 +124,7 @@ The options of `satori-v2 run` are arguments too:
 | `tags` | `key` to `value` words, to find the run later with `list_executions` and `tags: ["key:value"]`. |
 | `timeout` | The execution's limit in seconds. Defaults to the playbook's `settings.timeout`. |
 | `expire` | Deletes the report after `N hours`, `N days` or `N weeks`. |
-| `notify` | Rules that replace the playbook's `settings.notify`. Each has `to` (`slack://WORKSPACE:CHANNEL`, `email://user@example.com`, `discord://CHANNEL` or `telegram://CHAT_ID`) and optionally `result` (`pass` or `fail`), `severity` (a list of `info` to `blocker`) and `watch` (`finish`, the default, and/or `issue-status`). |
+| `notify` | Rules that replace the playbook's `settings.notify`. Each has `to` (`slack://WORKSPACE:CHANNEL`, `email://user@example.com`, `discord://CHANNEL`, `telegram://CHAT_ID` or `webhook://NAME`) and optionally `result` (`pass` or `fail`), `severity` (a list of `info` to `blocker`) and `watch` (`finish`, the default, and/or `issue-status`). |
 | `visibility` | `PUBLIC`, `PRIVATE` (default) or `UNLISTED`. |
 | `count` | How many times to run the playbook. More than 1 needs an ENTERPRISE plan; the result lists `execution_ids` and waits on the first. |
 | `delete_report`, `delete_output` | Drop the report or the output when the run ends, so `get_execution` or `get_execution_output` have nothing to show for it. |

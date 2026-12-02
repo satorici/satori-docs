@@ -122,6 +122,8 @@ satori-v2 run ./ \
   --notify 'result=fail,to=telegram://-15050500050'
 ```
 
+A rule can also send a JSON event to another system with `to: webhook://NAME`, where `NAME` is a [webhook](../notifications.md#webhooks) saved with `satori-v2 webhook add`.
+
 See [Notifications](../notifications.md#playbook-settings) for URI formats, severity names, and Slack/email/Discord/Telegram setup. Datadog URIs may appear in config but are not delivered from `settings.notify` yet.
 
 ## Timeout Settings
