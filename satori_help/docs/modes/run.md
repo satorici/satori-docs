@@ -260,7 +260,7 @@ test:
 satori-v2 run monitor.yml    # creates a monitor that runs every 10 minutes
 ```
 
-Options such as `-d`, `-e`, `-t`, `-r`, `--cpu`, `--memory`, `--image`, `--timeout` and `--visibility` are applied to the monitor as well. The other `run` options, such as `--repo`, `--notify`, `--count`, `--expire`, `--sync`, `--files`, `--delete-report` and `--delete-output`, are ignored without an error. See [Monitor](monitor.md) for how to manage it afterwards.
+Options such as `-d`, `-e`, `-t`, `-r`, `--cpu`, `--memory`, `--image`, `--timeout` and `--visibility` are applied to the monitor as well. `--count` (above 1), `--notify`, `--expire`, `--files`, `--save-files`, `--delete-report` and `--delete-output` only apply to one-off runs: with a scheduled playbook the command fails with a usage error before creating anything. `--repo` and `--sync` are ignored. See [Monitor](monitor.md) for how to manage it afterwards.
 
 ::: warning On development
 The `--rate` and `--cron` flags of `satori-v2 run` are not available yet in CLI v2; use the playbook settings shown above. The v1 syntax is kept here for reference.
@@ -296,7 +296,7 @@ satori-v2 run satorici/satori-cli -p satori://code/semgrep.yml --report
 
 A directory `SOURCE` such as `./` is a playbook source, not the repository's: `satori-v2 run ./ --repo owner/repo` runs the `.satori.yml` of your current directory against the repository. If `SOURCE` and `--repo` name two different repositories, the CLI fails with `Conflicting repositories`.
 
-Under the hood, `satori-v2 run ... --repo owner/repo` creates a [scan](scan.md) job limited to the latest commit of the repository (the same as `satori-v2 scan owner/repo SOURCE -q 1`). The job is therefore listed by `satori-v2 scans` and can be managed with `satori-v2 scan ID`. `--sync`, `--output`, `--report`, `--stdout` and `--stderr` work as with a regular run; `--count`, `--files`, `--save-files`, `--delete-report`, `--delete-output`, `--expire`, `--notify` and `--live-output` do not apply to repository runs.
+Under the hood, `satori-v2 run ... --repo owner/repo` creates a [scan](scan.md) job limited to the latest commit of the repository (the same as `satori-v2 scan owner/repo SOURCE -q 1`). The job is therefore listed by `satori-v2 scans` and can be managed with `satori-v2 scan ID`. `--sync`, `--output`, `--report`, `--stdout` and `--stderr` work as with a regular run; `--count` (above 1), `--files`, `--save-files`, `--delete-report`, `--delete-output`, `--expire` and `--notify` do not apply to repository runs: the command fails with a usage error before creating the scan. `--live-output` is ignored.
 
 `--repo owner` (or `--repo "owner/*"`) runs the playbook on the latest commit of every repository of `owner` in a single scan job, using each repository's own `.satori.yml` when no playbook is given. `--output`, `--report`, `--stdout`, `--stderr`, `--issues` and `--verify` then show every execution, and skipped repositories are printed as warnings. Wildcards are only accepted through `--repo`, never as the positional `SOURCE`. See [Scan GitHub Account Repositories](scan.md#scan-github-account-repositories).
 
