@@ -232,14 +232,15 @@ The following file/data flags are not available yet in CLI v2. The v1 syntax is 
 
 CLI flags take precedence over the values defined in the playbook `settings:` section (`cpu`, `memory`, `image`, `timeout`). `--notify` replaces playbook `settings.notify` entirely when provided (it does not merge). See [Notifications](../notifications.md#playbook-settings).
 
+`--os {linux|windows}` selects the operating system of the execution container, for example `satori-v2 run ./ --os windows`. Like `--cpu` and `--memory`, it needs a PRO or ENTERPRISE plan.
+
 ::: warning On development
-`--storage` and `--os` are not available yet as `satori-v2 run` flags. The `storage` playbook setting still works. The v1 syntax is kept here for reference.
+`--storage` is not available yet as a `satori-v2 run` flag. The `storage` playbook setting still works. The v1 syntax is kept here for reference.
 :::
 
 | Flag | Description | Example |
 | --- | --- | --- |
 | `--storage GB` | Set storage allocation in GB *(on development)* | `satori-v2 run ./ --storage 50` |
-| `--os {windows\|linux}` | Select operating system *(on development)* | `satori-v2 run ./ --os linux` |
 
 ### Scheduling and Monitoring
 
@@ -260,7 +261,7 @@ test:
 satori-v2 run monitor.yml    # creates a monitor that runs every 10 minutes
 ```
 
-Options such as `-d`, `-e`, `-t`, `-r`, `--cpu`, `--memory`, `--image`, `--timeout` and `--visibility` are applied to the monitor as well. `--count` (above 1), `--notify`, `--expire`, `--files`, `--save-files`, `--delete-report` and `--delete-output` only apply to one-off runs: with a scheduled playbook the command fails with a usage error before creating anything. `--repo` and `--sync` are ignored. See [Monitor](monitor.md) for how to manage it afterwards.
+Options such as `-d`, `-e`, `-t`, `-r`, `--cpu`, `--memory`, `--image`, `--os`, `--timeout` and `--visibility` are applied to the monitor as well. `--count` (above 1), `--notify`, `--expire`, `--files`, `--save-files`, `--delete-report` and `--delete-output` only apply to one-off runs: with a scheduled playbook the command fails with a usage error before creating anything. `--repo` and `--sync` are ignored. See [Monitor](monitor.md) for how to manage it afterwards.
 
 ::: warning On development
 The `--rate` and `--cron` flags of `satori-v2 run` are not available yet in CLI v2; use the playbook settings shown above. The v1 syntax is kept here for reference.

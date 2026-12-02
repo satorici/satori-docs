@@ -127,7 +127,7 @@ Commands marked *(on development)* are not available yet in CLI v2. Their v1 syn
 | `--run` | Execute a specific test from the playbook *(on development)* |
 | `--name` | Change the name of the playbook dynamically *(on development)* |
 | `--storage` | Change the storage dynamically in GB (run only) *(on development)* |
-| `--os` | Set the operating system (windows or linux, run only) *(on development)* |
+| `--os` | Set the operating system (windows or linux; `run` and `scan`) |
 | `--format` | Set output format (plain or md) *(on development)* |
 | `--redacted` | Mark parameters as redacted in logs (repeatable) *(on development)* |
 | `-i, --include` | Include additional files in execution (repeatable) *(on development)* |
@@ -392,7 +392,8 @@ Monitors are created with `satori-v2 run` when the playbook has `cron`, `rate` o
 | `satori-v2 scan GitHubUser/Repo SOURCE -e KEY VALUE` | Set an environment variable in the container |
 | `satori-v2 scan GitHubUser/Repo SOURCE -s --sync` | Wait for scan to complete |
 | `satori-v2 scan GitHubUser/Repo SOURCE -r REGION` | Restrict the execution to certain regions (repeatable) |
-| `satori-v2 scan GitHubUser/Repo SOURCE --cpu N --memory N --image IMAGE` | Override the container settings |
+| `satori-v2 scan GitHubUser/Repo SOURCE --cpu N --memory N --image IMAGE --os OS` | Override the container settings |
+| `satori-v2 scan GitHubUser/Repo SOURCE --timeout SECONDS` | Set the timeout of each execution |
 | `satori-v2 scan GitHubUser/Repo SOURCE --visibility {public\|private\|unlisted}` | Set scan visibility |
 | `satori-v2 scan GitHubUser/Repo SOURCE --json` | Print the raw JSON response |
 | `satori-v2 scan GitHubUser/Repo -c N` | Scan a coverage of 1 to 100 of the commits *(on development)*. Use `-q N` (number of commits) |

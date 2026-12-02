@@ -192,6 +192,8 @@ CLI flags take precedence over the `cpu`, `memory` and `image` values of the pla
 | Flag | Description | Example |
 | --- | --- | --- |
 | `-s, --sync` | Wait for scan to complete | `satori-v2 scan user/repo pb.yml -s` |
+| `--timeout SECONDS` | Timeout of each execution (default: the playbook's `settings.timeout`) | `satori-v2 scan user/repo pb.yml --timeout 900` |
+| `--os {linux\|windows}` | Operating system of the execution container (PRO or ENTERPRISE plan) | `satori-v2 scan user/repo pb.yml --os windows` |
 | `--visibility {public\|private\|unlisted}` | Set scan visibility (default: private) | `satori-v2 scan user/repo pb.yml --visibility public` |
 | `--json` | Print the scan job as JSON | `satori-v2 scan user/repo pb.yml --json` |
 
