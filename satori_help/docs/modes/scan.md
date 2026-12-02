@@ -107,6 +107,17 @@ satori-v2 scan ScanID stop
 
 Stopping a scan also cancels its executions that are still running. The reports of the executions that already finished are kept.
 
+### Scan Pause and Resume
+
+To hold a running scan without canceling it, pause it and resume it later:
+
+```sh
+satori-v2 scan ScanID pause
+satori-v2 scan ScanID resume
+```
+
+A paused scan starts no new executions until it is resumed. Only a `RUNNING` scan can be paused and only a `PAUSED` scan can be resumed; otherwise the command fails. `pause`, `resume`, `stop` and `delete` accept `--json`, which prints the scan ID and its new status.
+
 Example:
 
 ![Stop Scan Repo](img/scan_3.png)

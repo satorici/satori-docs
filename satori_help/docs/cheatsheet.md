@@ -407,6 +407,8 @@ Monitors are created with `satori-v2 run` when the playbook has `cron`, `rate` o
 | `satori-v2 scan GitHubUser/Repo check-forks` | Get the repository forks before scanning *(on development)* |
 | `satori-v2 scan ID` | Show scan information |
 | `satori-v2 scan ID status` | Show the status of a scan (`--json` for the raw response) |
+| `satori-v2 scan ID pause` | Pause a running scan |
+| `satori-v2 scan ID resume` | Resume a paused scan |
 | `satori-v2 scan ID stop` | Stop the scan |
 | `satori-v2 scan ID clean` | Delete the reports associated to the scan |
 | `satori-v2 scan ID delete` | Delete the scan |
