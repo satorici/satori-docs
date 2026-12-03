@@ -11,7 +11,7 @@ Configure both in the dashboard, **Settings > AI Providers** (`https://dashboard
 
 Every provider key is encrypted with a KMS key that only Satori's API can use, bound to you and to the provider. It is decrypted only for the moment Satori calls the provider for you, and it is never shown again, logged or sent to a playbook.
 
-## OpenRouter: connect, don't paste
+## Connect OpenRouter
 
 OpenRouter connects with its own sign-in (OAuth), not with a pasted key:
 
