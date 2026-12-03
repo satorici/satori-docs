@@ -42,5 +42,6 @@
   * [Datadog](/notifications.md#datadog)
 * [Repositories](/repo.md)
 * [Issues](/issues.md)
+* [AI providers](/ai-providers.md)
 * [Organizations](/organizations.md)
 * [Cheatsheet](/cheatsheet.md)

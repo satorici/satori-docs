@@ -89,6 +89,7 @@ export default defineConfig({
             },
             { text: "Repositories", link: "/repo" },
             { text: "Issues", link: "/issues" },
+            { text: "AI providers", link: "/ai-providers" },
             { text: "Organizations", link: "/organizations" },
             {
                 text: "Notifications",
