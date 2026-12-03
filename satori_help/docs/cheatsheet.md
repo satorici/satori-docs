@@ -505,7 +505,9 @@ Personal account settings via `GET` / `PATCH /settings` (GitHub PAT, AI, notific
 | `satori-v2 settings KEY VALUE` | Set a key |
 | `satori-v2 settings KEY --clear` | Clear a key |
 | `satori-v2 settings github TOKEN` | Set GitHub PAT (`config pat` is an alias) |
-| `satori-v2 settings ai.anthropic KEY` | Store Anthropic API key (`ai.openai`, `ai.openrouter` likewise) |
+| `satori-v2 settings ai.anthropic KEY` | Store Anthropic API key (`ai.openai` likewise) |
+| `satori-v2 settings connect openrouter` | Connect OpenRouter with OAuth (its keys are never pasted) |
+| `satori-v2 settings ai.playbooks.budget 5` | USD each execution of an AI playbook may spend (default 10; `.model`, `.provider` likewise) |
 | `satori-v2 settings ai.provider anthropic` | Select AI provider (picks a default model) |
 | `satori-v2 settings ai.model_id MODEL` | Set model for the current provider |
 | `satori-v2 settings email user@example.com` | Notify keys: `default`, `email`, `slack_workspace`, `slack_channel`, `discord`, `telegram` |
