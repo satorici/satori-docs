@@ -116,7 +116,7 @@ satori-v2 settings ai.playbooks.budget 5
 satori-v2 settings clear ai.playbooks.budget  # back to 10
 ```
 
-OpenRouter connects with OAuth only: `satori-v2 settings ai.openrouter KEY` is refused. `settings connect openrouter` opens OpenRouter's sign-in, waits up to five minutes while the dashboard finishes the connection, then shows the key's limit and usage. See [AI providers](ai-providers.md) for the key's limit, the budget per execution and how official playbooks use them.
+OpenRouter takes a pasted key (`satori-v2 settings ai.openrouter KEY`) or connects with OAuth: `settings connect openrouter` opens OpenRouter's sign-in, waits up to five minutes while the dashboard finishes the connection, then shows the key's limit and usage. See [AI providers](ai-providers.md) for the key's limit, the budget per execution and how official playbooks use them.
 
 The models you can select are the ones the provider itself lists: for Anthropic and OpenAI, the models your stored API key can use, so store the key first; for OpenRouter, its public list. A model outside that list is rejected. Setting `ai.provider` picks a default model from that list when the current model is not valid for that provider. Clear `ai.model_id` by clearing `ai.provider` instead.
 

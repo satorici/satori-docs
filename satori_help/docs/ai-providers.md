@@ -13,7 +13,9 @@ Every provider key is encrypted with a KMS key that only Satori's API can use, b
 
 ## Connect OpenRouter
 
-OpenRouter connects with its own sign-in (OAuth), not with a pasted key:
+OpenRouter connects in either of two ways. Connecting again either way replaces the key stored before.
+
+### With OpenRouter's sign-in (OAuth)
 
 1. In **Settings > AI Providers**, choose **Connect OpenRouter**.
 2. Sign in to OpenRouter and approve. OpenRouter creates a key just for Satori, labelled `Satori`, with a total limit of **1,000 USD** and no expiry. You can change both on OpenRouter's screen before you approve.
@@ -21,9 +23,13 @@ OpenRouter connects with its own sign-in (OAuth), not with a pasted key:
 
 The card then shows the key's state, its limit, what it has spent and when it expires, as OpenRouter reports them, and warns you when it nears its limit or stops working. Satori can't raise or change the limit: do that on OpenRouter, or reconnect.
 
-**Disconnect** deletes the key from Satori. To revoke it on OpenRouter too, delete the `Satori` key at [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys).
+### With a pasted key
 
-The API refuses a pasted OpenRouter key (`PATCH /settings` with `ai.credentials.openrouter`); `null` still disconnects.
+Create a key at [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys), preferably with a limit, then paste it in the OpenRouter row of **Settings > AI Providers** and choose **Save key**. You can also run `satori-v2 settings ai.openrouter sk-or-v1-...`, or call `PATCH /settings` with `ai.credentials.openrouter`. The card shows the same state, limit and usage as for an OAuth key.
+
+### Disconnect
+
+**Disconnect** deletes the key from Satori (`null` in `PATCH /settings` does the same). To revoke it on OpenRouter too, delete the key at [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys).
 
 ## Anthropic and OpenAI
 
