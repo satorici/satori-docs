@@ -46,7 +46,7 @@ Nothing else can set them there: not a parameter, a saved secret or your reposit
 The proxy forwards each request to OpenRouter with your key and holds it to these rules:
 
 - **Budget per execution**: each execution may spend at most its budget, **10 USD** by default. Before each request the proxy reserves its most expensive possible cost and refuses the request (HTTP 402) when the rest of the budget can't cover it, so the budget is never exceeded, even with parallel requests. The playbook then finishes with what it found without AI.
-- **Model and provider**: the model comes from the job's `MODEL` parameter, else your Settings. An optional provider (for example `deepinfra`) pins every request to that one OpenRouter provider, with no fallback, so its price and data policy hold.
+- **Model and provider**: the model comes from the job's `MODEL` parameter, else your Settings. Use a Claude Sonnet or Opus model, such as `anthropic/claude-sonnet-5.5`: JSSpector's fix agent is built for them, and smaller models refuse options it sends. An optional provider (for example `deepinfra`) pins every request to that one OpenRouter provider, with no fallback, so its price and data policy hold.
 - **Only while the execution runs**: the token stops working when the execution ends. Even if code under test read it, it could spend at most what is left of that execution's budget.
 
 What each execution spent is shown as its **AI cost** (`data.ai_cost`, USD), next to its compute cost; a run adds up its executions' (`ai_cost`).
@@ -55,7 +55,7 @@ Set the defaults in **Settings > AI Providers > Playbooks**, or with the API:
 
 ```json
 PATCH /settings
-{"ai": {"playbooks": {"model": "z-ai/glm-5.3-flash", "provider": "deepinfra", "budget": 5}}}
+{"ai": {"playbooks": {"model": "anthropic/claude-sonnet-5.5", "provider": "anthropic", "budget": 5}}}
 ```
 
 `budget` is in USD, more than 0 and at most 1,000; `null` resets a field. A provider must serve the model on OpenRouter, or the change is refused.
@@ -75,7 +75,7 @@ A [local run](modes/run.md) (`satori-v2 local`) runs on your machine, so there i
 
 ```bash
 export LLM_BASE_URL=https://openrouter.ai/api LLM_API_KEY=sk-or-...
-satori-v2 local ./ --playbook satori://code/javascript/jsspector-ai.yml -d MODEL=z-ai/glm-5.3-flash
+satori-v2 local ./ --playbook satori://code/javascript/jsspector-ai.yml -d MODEL=anthropic/claude-sonnet-5.5
 ```
 
 Leave `LLM_BASE_URL` unset to use Anthropic's API with an Anthropic key, or both unset to use your Claude Code login.

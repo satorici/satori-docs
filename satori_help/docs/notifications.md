@@ -111,8 +111,8 @@ satori-v2 settings ai.anthropic --clear
 satori-v2 settings clear ai.openrouter       # disconnect OpenRouter
 
 # AI in official playbooks (JSSpector AI): model, pinned provider, USD per execution
-satori-v2 settings ai.playbooks.model z-ai/glm-5.3-flash
-satori-v2 settings ai.playbooks.provider deepinfra
+satori-v2 settings ai.playbooks.model anthropic/claude-sonnet-5.5
+satori-v2 settings ai.playbooks.provider anthropic
 satori-v2 settings ai.playbooks.budget 5
 satori-v2 settings clear ai.playbooks.budget  # back to 10
 ```
