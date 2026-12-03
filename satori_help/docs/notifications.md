@@ -71,7 +71,7 @@ satori-v2 settings KEY
 
 **Notify keys:** `default`, `email`, `slack_workspace`, `slack_channel`, `discord`, `telegram`
 
-**Other keys:** `name`, `github`, `ai.provider`, `ai.model_id`, `ai.anthropic`, `ai.openai`, `ai.openrouter`, `ai.playbooks.model`, `ai.playbooks.provider`, `ai.playbooks.budget`, `fix_prs`
+**Other keys:** `name`, `github`, `ai.provider`, `ai.model_id`, `ai.anthropic`, `ai.openai`, `ai.openrouter`, `ai.playbooks.provider`, `ai.playbooks.budget`, `fix_prs`
 
 ### Set a notify value
 
@@ -110,8 +110,7 @@ satori-v2 settings ai.provider --clear
 satori-v2 settings ai.anthropic --clear
 satori-v2 settings clear ai.openrouter       # disconnect OpenRouter
 
-# AI in official playbooks (JSSpector AI): model, pinned provider, USD per execution
-satori-v2 settings ai.playbooks.model anthropic/claude-sonnet-5.5
+# AI in official playbooks (JSSpector AI): pinned OpenRouter provider, USD per execution
 satori-v2 settings ai.playbooks.provider anthropic
 satori-v2 settings ai.playbooks.budget 5
 satori-v2 settings clear ai.playbooks.budget  # back to 10
