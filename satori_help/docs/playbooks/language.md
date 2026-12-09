@@ -27,6 +27,7 @@ Within **settings**, all these words are reserved:
 Within a **test**, you may define:
 - **`assert*`**: a category of keywords used for asserting conditions. Examples include `assertStdoutEqual`, `assertStdoutNotEquals`, etc.
 - **`setSeverity`**: Defines the severity level of the test as a number from `0` (most severe) to `5`: `0` Blocker, `1` Critical, `2` High, `3` Medium, `4` Low, `5` Info.
+- **`setParallel`**: runs the test's commands at the same time; set on a parent or at the root, it also runs consecutive tests at the same time on local runs. See [Parallel execution](execution.md#parallel-execution).
 
 ## [Execution](execution.md)
 
