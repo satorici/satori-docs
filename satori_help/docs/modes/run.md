@@ -144,9 +144,55 @@ satori-v2 local hello.yml --sync
 ```
 ![Run locally sync and async](img/run_local.png)
 
-`satori-v2 local` accepts a subset of the `run` options: `-p/--playbook`, `-d/--data`, `--split`, `-df/--data-file`, `--timeout`, `--run`, `--visibility`, `-t/--tag`, `-o/--output`, `--report`, `--issues`, `--repo`, `--verify`, `--min-severity` and `-s/--sync`.
+`satori-v2 local` accepts a subset of the `run` options: `-p/--playbook`, `-d/--data`, `--split`, `-df/--data-file`, `--timeout`, `--run`, `--visibility`, `-t/--tag`, `-o/--output`, `--report`, `--issues`, `--repo`, `--verify`, `--min-severity` and `-s/--sync`, plus its own `--changed` and `--since` (see below).
 
 A local run is linked to a GitHub repository, so it gets that repository's [saved parameters](../notifications.md) and its findings can open GitHub issues. Without `--repo`, the repository is the `origin` remote of the git checkout the commands run in: the directory you pass (`satori-v2 local ./`), or the current directory when you pass a playbook file. Only `github.com` remotes count; outside a checkout the run has no repository. `--repo owner/repo` sets it explicitly, and also clones that repository and runs the playbook in the clone.
+
+### Run only what your changes affect
+
+While you (or a coding agent) iterate, running every check after each edit is slow. `--changed` runs a playbook narrowed to the files you changed:
+
+```sh
+satori-v2 local .satori-llm.yml --changed              # uncommitted and untracked changes
+satori-v2 local .satori-llm.yml --since origin/main    # everything on your branch (implies --changed)
+```
+
+The CLI asks git which files changed since the ref (`HEAD` by default: staged, unstaged and untracked files; deleted files are left out) and passes them to the playbook as two parameters:
+
+- `${{CHANGED_FILES}}`: the changed files, shell-quoted and separated by spaces, relative to the directory the commands run in.
+- `${{CHANGED_SINCE}}`: the git ref they were compared against.
+
+The playbook decides what to do with them, and defines defaults that mean "everything" so the same file keeps working on full runs and in CI:
+
+```yml
+CHANGED_FILES:
+- - "."
+CHANGED_SINCE:
+- - ""
+
+lint:
+  ruff_check:
+    run:
+    - ruff check --force-exclude ${{CHANGED_FILES}}   # only the changed files
+
+types:
+  pyrefly:
+    run:
+    - pyrefly check                                   # types cross files: always the whole project
+
+unit:
+  pytest:
+    setShell: true
+    run:
+    # pytest-testmon runs only the tests whose code changed; full runs run them all.
+    - if [ -n "${{CHANGED_SINCE}}" ]; then pytest -q --testmon; else pytest -q; fi
+```
+
+For JavaScript and TypeScript, `vitest run --changed="${{CHANGED_SINCE}}" --passWithNoTests` runs the test files related to the changes through the import graph.
+
+With `--changed`, the CLI replaces the playbook's own definitions of `CHANGED_FILES` and `CHANGED_SINCE` with the detected values; a value you pass with `-d` wins. It runs the playbook unchanged, with its defaults, and prints why (`Scope: full (...)`), when nothing changed or when a file that can affect every check changed: a manifest or lockfile (`package.json`, `pyproject.toml`, `uv.lock`, `go.mod`, `Cargo.toml`...), a tool configuration (`tsconfig*.json`, `vitest.config.*`, `conftest.py`, `ruff.toml`...) or a `.satori*.yml` playbook. `--changed` needs a git checkout and cannot be combined with `--repo`.
+
+Run the playbook once without `--changed` before you commit: the narrowed runs are for iterating, not a replacement for the full one.
 
 ::: warning On development
 The `local` flags `--test`, `--name`, `--format`, `--redacted`, `--save-report` and `--save-output` are not available yet in CLI v2.
