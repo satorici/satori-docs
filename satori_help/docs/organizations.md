@@ -10,7 +10,7 @@ By default, every command acts on your own account. To act on an organization, s
 satori-v2 organizations
 ```
 
-Lists the organizations you are a member of, with their ID, name, plan and your role.
+Lists your personal account first, then the organizations you are a member of, with their ID, name, plan and your role. Personal accounts show their owner, such as `Personal (alice)`: yours, and those of other users who added you.
 
 To create one, your account must have the ENTERPRISE plan. You become its `OWNER`. Creating an organization does not switch to it:
 
@@ -65,6 +65,22 @@ satori-v2 organization 7 members
 satori-v2 organization 7 role 42 MEMBER
 satori-v2 organization 7 remove 42
 ```
+
+## Sharing your personal account
+
+Your personal account (your own account, the one you use when no organization is selected) can be shared without creating an organization, on any plan. Refer to it as `Personal`:
+
+```sh
+satori-v2 organization Personal                  # ID, "Personal (your name)", plan and OWNER
+satori-v2 organization Personal add bob@example.com
+satori-v2 organization Personal add --github octocat --role ADMIN
+satori-v2 organization Personal members
+satori-v2 organization Personal remove 42
+```
+
+You are its only `OWNER`: members get the `ADMIN` or `MEMBER` role, and the personal account can't be renamed or deleted. Once it has members, it works like an organization: you and every member see everyone's jobs, reports and findings in it, and members act under your plan.
+
+The people you add see it in `satori-v2 organizations` as `Personal (your name)` and select it by its ID like any organization (`satori-v2 organization ID use`, `--org ID`, `SATORI_ORGANIZATION`). Personal accounts are not selected by name. A member leaves with `satori-v2 organization ID remove THEIR-USER-ID`.
 
 ## GitHub App installations
 

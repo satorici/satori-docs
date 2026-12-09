@@ -451,7 +451,7 @@ Organizations are accounts shared by their members. Commands act on your own acc
 
 | Command | Description |
 | --- | --- |
-| `satori-v2 organizations` | List your organizations (ID, name, plan, your role) |
+| `satori-v2 organizations` | List your personal account and your organizations (ID, name, plan, your role) |
 | `satori-v2 organizations create NAME` | Create an organization you own (ENTERPRISE plan only) |
 | `satori-v2 organizations personal` | Act on your own account again |
 | `satori-v2 organization ORG-ID` | Show the organization and your role |
@@ -463,6 +463,7 @@ Organizations are accounts shared by their members. Commands act on your own acc
 | `satori-v2 organization ORG-ID add --github USERNAME [--role {OWNER\|ADMIN\|MEMBER}]` | The same, by GitHub username |
 | `satori-v2 organization ORG-ID role USER-ID ROLE` | Change a member's role |
 | `satori-v2 organization ORG-ID remove USER-ID` | Remove a member, or leave with your own user ID |
+| `satori-v2 organization Personal add EMAIL` | Share your personal account (`members`, `role` and `remove` work too). See [Sharing your personal account](/organizations.md#sharing-your-personal-account) |
 | `COMMAND ... --org ORG` | Run one command on the organization ORG (ID or name) |
 
 ## Saved parameters and secrets
