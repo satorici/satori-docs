@@ -384,6 +384,42 @@ The output starts with the channel that was used (`advisory:` or `issue:`), foll
 
 `channel` prints `advisory` or `issue` without publishing anything. Satori asks GitHub on every call with your GitHub token and does not store the answer.
 
+### Contacting the maintainers directly
+
+A repository may take neither a private advisory nor a public issue, or you may prefer to write to the people behind it. In the dashboard, an issue that is confirmed (`TP`) and `EXPLOITABLE` offers the contact channels Satori found for its repository, next to the repository's name:
+
+- **Email.** Every address found is listed as a *Security contact* or a *General contact*, with the place it came from. Choosing one opens your own email client with the subject and message already written. Satori doesn't send the email: it is a `mailto:` link that your client sends.
+- **LinkedIn.** A LinkedIn profile or company page that the repository's owner publishes. Satori opens it and copies the message to your clipboard, to paste in the conversation.
+- **Security advisory.** When the repository takes private vulnerability reports, as in [Choosing the channel automatically](#choosing-the-channel-automatically).
+
+The message is deliberately generic: the repository, the file and line, a link to the report and, when the playbook that found the issue has one, a link to its demo video. It says nothing about the vulnerability itself. The link opens the report only for the people its [visibility](getting-started/execution-data.md#configuring-report-visibility) allows.
+
+Satori can't see whether you sent the message, so it asks you once you are back: *Was the email sent?* (or *Was the LinkedIn message sent?*). Confirming records the contact as the issue's published report, as the GitHub channels do, and opens its advisory page, creating the draft first when the issue has none. Only an issue that is `TP` and `EXPLOITABLE` can be confirmed. An issue is reported once, through one channel. Confirming the same address or profile again changes nothing; another channel fails with *The report is already published*.
+
+#### Disclosure templates
+
+The message is Satori's own unless you write yours. Under **Settings**, in *Disclosure templates*, save up to 5 texts of your own:
+
+| Field | Limit |
+| --- | --- |
+| Name | 60 characters |
+| Subject | 200 characters (it is used by the email only) |
+| Body | 5000 characters |
+
+Texts are [Mustache](https://mustache.github.io/mustache.5.html) templates. They can use five variables, and nothing about the vulnerability:
+
+| Variable | Value |
+| --- | --- |
+| `{{repository}}` | `owner/repo` |
+| `{{file}}` | The file and line the issue points to |
+| `{{finding_url}}` | Link to the issue in its report |
+| `{{video_url}}` | Link to the official playbook's demo video. Empty when it has none, so `{{#video_url}}…{{/video_url}}` disappears |
+| `{{sender_name}}` | The name of your profile. Empty when you have none |
+
+One template, yours or Satori's own, is the default. It is used unless you choose another from the *Template* list of the email or LinkedIn menu when you contact someone. A template with a syntax error can't be saved, and one that can't be loaded when sending is replaced by Satori's message. Satori's own text is always available, read-only, from the same list.
+
+Templates are yours: they follow you to every [organization](organizations.md) and nobody else sees them. They are also available through the API under `/settings/disclosure-templates`, for tokens with the `settings` scope; the CLI and the MCP tools don't manage them.
+
 ### Listing the issues left to report
 
 `satori-v2 issues` filters on whether an issue has a report on GitHub and on whether its repository is public:
