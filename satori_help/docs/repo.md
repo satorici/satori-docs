@@ -45,6 +45,8 @@ import:
 
 The `cpu` and `memory` settings apply on the PRO and ENTERPRISE plans. On the COMMUNITY plan they are ignored and the scan runs with the default resources.
 
+The language playbooks that find and prove exploitable issues have a video: [PySpector in Satori](https://youtu.be/BVuOTDEm7uM) for Python and [JSSpector in Satori](https://youtu.be/kmXJkWIj0c0) for JavaScript and TypeScript.
+
 Once merged, the [GitHub Application](modes/ci/github.md) runs it on every push to the default branch. The reports go to the account or organization that you had selected when you opened the pull request; see [What a push runs](modes/ci/github.md#what-a-push-runs).
 
 Requirements:
