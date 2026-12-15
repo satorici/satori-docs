@@ -78,3 +78,20 @@ When the push is the merge of a pull request, Satori comments on that pull reque
 - The report becomes visible to the repository's contributors only ([`CONTRIBUTORS`](../../getting-started/execution-data.md#sharing-with-contributors)), whatever visibility it had. A contributor opens the link while logged in to Satori with their GitHub account.
 - The comment is posted once per report.
 - Nothing is posted, and the visibility does not change, when GitHub cannot tell which single pull request the commit came from, when it cannot list the repository's contributors, or when the GitHub App lacks the **Pull requests** write permission. The scan still runs.
+
+### Findings in GitHub code scanning
+
+When the scan of a branch's newest commit finishes, Satori uploads the findings of its tools (semgrep, pyspector and the like) to GitHub [code scanning](https://docs.github.com/en/code-security/code-scanning) as SARIF. They show in the repository's **Security** tab, under *Code scanning*, with the file and line they point to.
+
+- **Only the newest commit of the branch.** The scan of the pushed commit, or of the newest commit of the branch a scan ran on, replaces the branch's previous analysis. A finding that is gone from the new analysis closes its alert, and one that is still there stays open. An analysis with no findings is uploaded too, so every fixed alert closes. Older commits of a scan don't upload anything.
+- **Only findings in a repository file.** A finding that has no file, such as a failed assert or a URL a tool was pointed at, is not uploaded. GitHub shows at most the 5000 most severe findings of an analysis.
+- **Severity.** Blocker and Critical findings map to GitHub's *critical* level, High to *high*, Medium to *medium* and Low to *low*; Info findings carry no severity score.
+
+It is automatic and needs nothing in `.satori.yml`, but it only happens when:
+
+- The GitHub App installation has accepted the **Code scanning alerts** write permission. Installations that haven't accepted it are skipped; accept it from the GitHub App's page in your GitHub settings.
+- Code scanning is available for the repository: public repositories always have it, private ones need GitHub Advanced Security.
+
+When either is missing, nothing is uploaded and the scan is not affected. The upload runs after the report is saved and never fails the execution.
+
+To get the findings of any report as a file, without GitHub, see [Exporting findings as SARIF](../../getting-started/execution-data.md#exporting-findings-as-sarif).

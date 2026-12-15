@@ -131,6 +131,24 @@ satori-v2 report REPORT_ID issues
 
 `issues REPORT_ID` and `report REPORT_ID issues` are equivalent. Issues can be filtered (`--status`, `--source`, `--severity`, `--order`), triaged with `issue ISSUE-ID status`, commented on with `issue ISSUE-ID comment`, and turned into a draft GitHub security advisory with `issue ISSUE-ID advisory` (then `--publish`); see [Issues](../issues.md).
 
+## Exporting findings as SARIF
+
+The findings of a finished report can be downloaded as a [SARIF](https://sarifweb.azurewebsites.net/) 2.1.0 file, the format that code scanning tools and IDEs read. On the report page of the dashboard, use **Export SARIF**. The button shows once the report is `FINISHED` or `CANCELED`.
+
+The same file is available from the API:
+
+```sh
+curl -H "Authorization: Bearer $SATORI_TOKEN" \
+  "https://api-v2.satori.ci/findings/sarif?execution_id=REPORT_ID" -o report.sarif
+```
+
+The response is `application/sarif+json`, saved as `satori-REPORT_ID.sarif`. With a user token, `findings:read` is enough.
+
+- It has one result per finding of the report, the most severe first. Nothing is left out: a finding that isn't in a repository file, such as a failed assert or a host, is a result without a location.
+- Each result carries its triage: `status`, `exploitability` and `severity` are in its `properties`. Findings marked `FP` (false positive) or `ACCEPTED` (accepted risk) are marked as suppressed with that reason.
+- The run records the repository and commit the report scanned, when it has them.
+- Rule ids and severities are the same as in the [code scanning upload](../modes/ci/github.md#findings-in-github-code-scanning) of the GitHub App, which uploads only the tool findings of a branch's newest commit.
+
 ## Configuring Report Visibility
 
 You can configure the visibility of your results report with four settings to manage who can view it:
