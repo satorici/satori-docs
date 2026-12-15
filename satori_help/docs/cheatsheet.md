@@ -293,6 +293,7 @@ Available on `reports search`, `reports download`, `reports stop`, `reports dele
 | `satori-v2 issue ISSUE-ID exploitability {UNKNOWN\|EXPLOITABLE\|NOT_EXPLOITABLE\|INCONCLUSIVE} --reason TEXT` | Set the issue exploitability (`--reason` required except for `UNKNOWN`) |
 | `satori-v2 issue ISSUE-ID comment BODY` | Add a comment to the issue (`--json` prints the created comment) |
 | `satori-v2 issue ISSUE-ID verify` | Verify the issue with Claude Code (TP/FP) |
+| `satori-v2 issue ISSUE-ID import-jsspector-fix REPORT --fingerprint FP --attestation FILE` | Attach a JSSpector-proven fix to an existing issue, after checking its peer-review verdict |
 | `satori-v2 run PLAYBOOK --repo GitHubUser/Repo --verify` | After the run, verify every finding the same way |
 | `satori-v2 local PLAYBOOK --repo GitHubUser/Repo --verify` | After a local run against a cloned repo, verify every finding |
 | `satori-v2 issue ISSUE-ID advisory` | Create a draft external advisory for the issue (it must be `TP` and `EXPLOITABLE`) |

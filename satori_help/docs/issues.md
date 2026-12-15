@@ -178,6 +178,30 @@ The pull request is opened on a branch that starts with `satori/fix-ISSUE-ID`, a
 - When a later scan with that playbook reproduces the issue but no longer proposes the fix, the issue stops offering it. A pull request that is already open is not closed.
 - When the pull request cannot be opened (for example, the App lacks the permissions), the issue is saved without it and no error is shown.
 
+### Importing a proven fix into an existing issue
+
+An issue found before its tool proved a fix has no fix to open a pull request with. If you have a JSSpector report that proves one, `import-jsspector-fix` attaches it to the existing issue, without running a new scan or creating a duplicate issue:
+
+```sh
+satori-v2 issue ISSUE-ID import-jsspector-fix jsspector-report.json \
+  --fingerprint FINGERPRINT --attestation peer-review.json
+```
+
+| Argument | Description |
+| --- | --- |
+| `REPORT` | The JSSpector JSON report, a file with a `findings` array |
+| `--fingerprint` | The exact fingerprint of the finding to import. It must be in the report exactly once |
+| `--attestation` | The JSON verdict of JSSpector's peer review of that fix |
+| `--json` | Print the updated issue as JSON |
+
+The command checks everything locally and changes nothing when something fails:
+
+- The finding has a verified exploit (`exploitation.outcome` is `verified`) and a fix whose `outcome` is `proven` with a non-empty `diff`.
+- The verdict's `decision` is `publish_fixed` and its `finding_fingerprint` is the one you passed.
+- The verdict's `fix` is `verified`, its `diff_sha256` is the SHA-256 of that exact diff, and it says the exploit is blocked (`exploit_blocked`) and the legitimate behavior is preserved (`legitimate_behavior_preserved`).
+
+Then the fix is saved in the issue, as if the scan had proved it: asking for a fix for the issue (`generate_finding_fix` in the MCP tools) starts from the tool's proven fix instead of asking an AI provider. The command is meant for backfills and automation; everyday fixes come with the scan.
+
 ## GitHub security advisories
 
 `issue ISSUE-ID advisory` creates a **draft** external issue for the issue, through the Satori [GitHub Application](https://github.com/apps/satorici). It does **not** publish to GitHub yet. The command prints the draft details, a dashboard link (`View on web: …/advisories/{id}`), and a warning with the publish recipe.
