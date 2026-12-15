@@ -74,6 +74,6 @@ Some tests still wait for the ones before them:
 
 - A test without `setParallel` runs alone, after the tests before it and before the tests after it.
 - An `install` test always runs alone, so dependencies are in place before the checks start.
-- A test that reads the output of an earlier test (`${{test.build.stdout}}`) runs after that test.
+- A test that reads the output of an earlier test (<code v-pre>${{test.build.stdout}}</code>) runs after that test.
 
 Running tests at the same time is only safe when they do not depend on each other: keep `setParallel` off for tests that rely on the order they run in, such as one that creates something and another that deletes it.

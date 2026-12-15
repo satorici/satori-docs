@@ -434,6 +434,7 @@ The message is Satori's own unless you write yours. Under **Settings**, in *Disc
 
 Texts are [Mustache](https://mustache.github.io/mustache.5.html) templates. They can use five variables, and nothing about the vulnerability:
 
+::: v-pre
 | Variable | Value |
 | --- | --- |
 | `{{repository}}` | `owner/repo` |
@@ -441,6 +442,7 @@ Texts are [Mustache](https://mustache.github.io/mustache.5.html) templates. They
 | `{{finding_url}}` | Link to the issue in its report |
 | `{{video_url}}` | Link to the official playbook's demo video. Empty when it has none, so `{{#video_url}}…{{/video_url}}` disappears |
 | `{{sender_name}}` | The name of your profile. Empty when you have none |
+:::
 
 One template, yours or Satori's own, is the default. It is used unless you choose another from the *Template* list of the email or LinkedIn menu when you contact someone. A template with a syntax error can't be saved, and one that can't be loaded when sending is replaced by Satori's message. Satori's own text is always available, read-only, from the same list.
 
