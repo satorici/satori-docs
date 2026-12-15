@@ -162,7 +162,11 @@ satori-v2 run PLAYBOOK --repo owner/repo --verify --min-severity High
 
 ## Automatic fix pull requests
 
-JSSpector, the playbook behind these fixes, is shown at work in the video [JSSpector in Satori: Autonomous JavaScript & TypeScript Security Testing](https://youtu.be/kmXJkWIj0c0).
+JSSpector, the playbook behind these fixes, is shown at work in this video:
+
+<div class="video-embed">
+  <iframe src="https://www.youtube-nocookie.com/embed/kmXJkWIj0c0" title="JSSpector in Satori: Autonomous JavaScript & TypeScript Security Testing" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
 
 Satori can open a pull request with the fix of an issue as soon as a scan finds it. It is off by default: turn on **Automatically open fix PRs when possible** in the **Fix pull requests** card of the dashboard's Settings page (`automation.automatically_open_fix_prs` in `PATCH /settings`). The setting is per user and applies to the scans that user owns, including the ones a [push](modes/ci/github.md#what-a-push-runs) starts.
 
