@@ -67,7 +67,7 @@ The scan belongs to the user who installed the GitHub App, and runs in one of th
 - The account or [organization](../../organizations.md) that was selected when the user opened the [Add playbook](../../repo.md#add-playbooks-from-the-dashboard) pull request for the repository.
 - Otherwise, the one where the user last scanned the repository.
 
-A repository that has neither is not scanned on push: scan it once (`satori-v2 scan owner/repo`), or add its playbook from the dashboard, to choose where its reports go.
+A repository that has neither is not scanned on push: scan it once (`satori scan owner/repo`), or add its playbook from the dashboard, to choose where its reports go.
 
 The scan gets the [saved parameters and secrets](../../notifications.md#saved-parameters-and-secrets) of that user and of the repository, like any other scan. When GitHub delivers the same push more than once, only one scan is created.
 

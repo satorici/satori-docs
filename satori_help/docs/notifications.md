@@ -1,6 +1,6 @@
 # Notifications
 
-Personal notification defaults are configured with `satori-v2 settings` (or the web [dashboard](https://www.satori.ci/dashboard/) Settings page). The same command also manages GitHub PAT and AI credentials — see [Other settings](#other-settings). Playbook `settings.notify`, `satori-v2 run --notify`, and `satori-v2 search --notify` send to Slack, email, Discord, and Telegram. The older playbook keys `log` / `logOnFail` / `logOnPass` are not used by v2 — migrate to `settings.notify`.
+Personal notification defaults are configured with `satori settings` (or the web [dashboard](https://www.satori.ci/dashboard/) Settings page). The same command also manages GitHub PAT and AI credentials — see [Other settings](#other-settings). Playbook `settings.notify`, `satori run --notify`, and `satori search --notify` send to Slack, email, Discord, and Telegram. The older playbook keys `log` / `logOnFail` / `logOnPass` are not used by v2 — migrate to `settings.notify`.
 
 Our flexible notification system ensures that your team stays informed about the status of your projects in real-time. We offer integration with multiple communication platforms, including:
 
@@ -15,7 +15,7 @@ You can define the specific conditions under which you wish to receive updates�
 
 ## User notification defaults
 
-Store personal defaults with `satori-v2 settings` (backed by `GET` / `PATCH /settings` under `notify`):
+Store personal defaults with `satori settings` (backed by `GET` / `PATCH /settings` under `notify`):
 
 | Key | Purpose |
 | --- | --- |
@@ -34,7 +34,7 @@ You can configure notifications using either the web interface or the CLI.
 
 ### Via CLI
 
-Use [`satori-v2 settings`](#satori-v2-settings) described below.
+Use [`satori settings`](#satori-settings) described below.
 
 ### Via Web 
 
@@ -47,14 +47,14 @@ You can also set up notifications using the web interface by completing the nece
 
 ![Settings:](img/dashboard_1.png)
 
-## `satori-v2 settings`
+## `satori settings`
 
 Manage personal account settings: GitHub PAT, AI provider/credentials, and notification defaults (Slack, email, Discord, Telegram). There is no interactive menu and no Datadog keys.
 
 ### List all settings
 
 ```sh
-satori-v2 settings
+satori settings
 ```
 
 Prints three tables (`github`, `ai`, `notify`). Secrets (`github`, `ai.anthropic`, …) show `configured` or `(not set)`, never the raw value.
@@ -62,11 +62,11 @@ Prints three tables (`github`, `ai`, `notify`). Secrets (`github`, `ai.anthropic
 ### View one key
 
 ```sh
-satori-v2 settings default
-satori-v2 settings email
-satori-v2 settings github
-satori-v2 settings ai.provider
-satori-v2 settings KEY
+satori settings default
+satori settings email
+satori settings github
+satori settings ai.provider
+satori settings KEY
 ```
 
 **Notify keys:** `default`, `email`, `slack_workspace`, `slack_channel`, `discord`, `telegram`
@@ -76,12 +76,12 @@ satori-v2 settings KEY
 ### Set a notify value
 
 ```sh
-satori-v2 settings default slack
-satori-v2 settings email user@example.com
-satori-v2 settings slack_workspace T1234567
-satori-v2 settings slack_channel C1234567
-satori-v2 settings discord 1234567890
-satori-v2 settings telegram -1234567890
+satori settings default slack
+satori settings email user@example.com
+satori settings slack_workspace T1234567
+satori settings slack_channel C1234567
+satori settings discord 1234567890
+satori settings telegram -1234567890
 ```
 
 `default` must be one of `slack`, `email`, `discord`, or `telegram`. Empty values are rejected; use `--clear` to remove a setting.
@@ -89,42 +89,42 @@ satori-v2 settings telegram -1234567890
 ### Clear a value
 
 ```sh
-satori-v2 settings email --clear
-satori-v2 settings default --clear
+satori settings email --clear
+satori settings default --clear
 ```
 
 ### Other settings
 
 ```sh
-# GitHub PAT (also: satori-v2 config pat TOKEN)
-satori-v2 settings github ghp_...
-satori-v2 settings github --clear
+# GitHub PAT (also: satori config pat TOKEN)
+satori settings github ghp_...
+satori settings github --clear
 
 # AI credentials and selection
-satori-v2 settings ai.anthropic sk-ant-...
-satori-v2 settings ai.openai sk-...
-satori-v2 settings connect openrouter        # OAuth in your browser; --no-browser only prints the link
-satori-v2 settings ai.provider anthropic
-satori-v2 settings ai.model_id claude-sonnet-4-5
-satori-v2 settings ai.provider --clear
-satori-v2 settings ai.anthropic --clear
-satori-v2 settings clear ai.openrouter       # disconnect OpenRouter
+satori settings ai.anthropic sk-ant-...
+satori settings ai.openai sk-...
+satori settings connect openrouter        # OAuth in your browser; --no-browser only prints the link
+satori settings ai.provider anthropic
+satori settings ai.model_id claude-sonnet-4-5
+satori settings ai.provider --clear
+satori settings ai.anthropic --clear
+satori settings clear ai.openrouter       # disconnect OpenRouter
 
 # AI in official playbooks (JSSpector AI): pinned OpenRouter provider, USD per execution
-satori-v2 settings ai.playbooks.provider anthropic
-satori-v2 settings ai.playbooks.budget 5
-satori-v2 settings clear ai.playbooks.budget  # back to 10
+satori settings ai.playbooks.provider anthropic
+satori settings ai.playbooks.budget 5
+satori settings clear ai.playbooks.budget  # back to 10
 ```
 
-OpenRouter takes a pasted key (`satori-v2 settings ai.openrouter KEY`) or connects with OAuth: `settings connect openrouter` opens OpenRouter's sign-in, waits up to five minutes while the dashboard finishes the connection, then shows the key's limit and usage. See [AI providers](ai-providers.md) for the key's limit, the budget per execution and how official playbooks use them.
+OpenRouter takes a pasted key (`satori settings ai.openrouter KEY`) or connects with OAuth: `settings connect openrouter` opens OpenRouter's sign-in, waits up to five minutes while the dashboard finishes the connection, then shows the key's limit and usage. See [AI providers](ai-providers.md) for the key's limit, the budget per execution and how official playbooks use them.
 
 The models you can select are the ones the provider itself lists: for Anthropic and OpenAI, the models your stored API key can use, so store the key first; for OpenRouter, its public list. A model outside that list is rejected. Setting `ai.provider` picks a default model from that list when the current model is not valid for that provider. Clear `ai.model_id` by clearing `ai.provider` instead.
 
 ```sh
 # Profile name and automatic fix pull requests
-satori-v2 settings name "Ada Lovelace"
-satori-v2 settings fix_prs true
-satori-v2 settings fix_prs --clear
+satori settings name "Ada Lovelace"
+satori settings fix_prs true
+satori settings fix_prs --clear
 ```
 
 `fix_prs` is `true` or `false`; see [Automatic fix pull requests](issues.md#automatic-fix-pull-requests).
@@ -134,24 +134,24 @@ satori-v2 settings fix_prs --clear
 Save parameters and secrets once to apply them to every job you create (`run`, `scan`, monitors).
 
 ```sh
-satori-v2 parameters set HOST example.com
-satori-v2 parameters set PORTS 80 443     # several values, like -d PORTS=80 -d PORTS=443
-satori-v2 parameters list
-satori-v2 parameters unset HOST
+satori parameters set HOST example.com
+satori parameters set PORTS 80 443     # several values, like -d PORTS=80 -d PORTS=443
+satori parameters list
+satori parameters unset HOST
 
-satori-v2 secrets set API_TOKEN           # prompts for the value without echoing it
-echo "$API_TOKEN" | satori-v2 secrets set API_TOKEN
-satori-v2 secrets list                    # names only, values are never shown
-satori-v2 secrets unset API_TOKEN
+satori secrets set API_TOKEN           # prompts for the value without echoing it
+echo "$API_TOKEN" | satori secrets set API_TOKEN
+satori secrets list                    # names only, values are never shown
+satori secrets unset API_TOKEN
 
 # Values for one repository, over yours
-satori-v2 parameters set HOST staging.example.com --repo acme/app
-satori-v2 secrets set API_TOKEN --repo acme/app
-satori-v2 secrets list --repo acme/app
+satori parameters set HOST staging.example.com --repo acme/app
+satori secrets set API_TOKEN --repo acme/app
+satori secrets list --repo acme/app
 ```
 
 - **Precedence:** yours < the repository's < the job's. A value passed with the job wins, so `-d HOST=other` replaces any saved `HOST`. A secret sent with a job request replaces the saved secret with the same name. When a name is both a saved parameter and a secret, the secret wins.
-- **Repository values** (`--repo owner/repo`) apply to runs and scans of that repository. A wildcard scan (`satori-v2 scan acme/*`) gives each repository's execution its own values. Values can only be saved for a single `owner/repo`, never for a wildcard. Monitors only get your own values.
+- **Repository values** (`--repo owner/repo`) apply to runs and scans of that repository. A wildcard scan (`satori scan acme/*`) gives each repository's execution its own values. Values can only be saved for a single `owner/repo`, never for a wildcard. Monitors only get your own values.
 - **Parameters** work like `-d`: playbooks read them as `${{HOST}}`. They are stored with the job and shown in its details, so don't use them for secrets. `local` runs also get them, including the repository's when the run has one (`--repo`, or the git `origin` of the directory it runs in).
 - **Secrets** are playbook inputs too: `${{API_TOKEN}}` gets the secret, like `-d API_TOKEN=...` would, so a playbook works the same whether you pass the value or save it. The value is filled in only when the command runs: it's never stored with the job and it's replaced by `[REDACTED]` in the output. Secrets are not environment variables. `local` runs don't get them, so pass them with `-d` there.
 - Secrets are encrypted at rest. A job can hold about 15 secrets in total, saved ones included; past that, the job is rejected with "Secrets are too large". In a wildcard scan, a repository whose secrets don't fit is skipped with that reason.
@@ -178,7 +178,7 @@ Named severities (case-insensitive): `info`, `low`, `medium`, `high`, `critical`
 | Email | `email://user@example.com` | Sent from `info@satori.ci` via Satori's Gmail integration. **Sending is supported.** |
 | Discord | `discord://CHANNEL_ID` or `discord://GUILD/CHANNEL_ID` | Channel ID from Discord Developer Mode. Invite the Satori bot to the server/channel (see [Discord](#discord)). **Sending is supported.** |
 | Telegram | `telegram://CHAT_ID` or `telegram://bot:chat` | Chat/channel ID (often negative, e.g. `-15050500050`). Invite `@satori_ci_bot` (see [Telegram](#telegram)). **Sending is supported.** |
-| Webhook | `webhook://NAME` | `NAME` is a webhook saved with `satori-v2 webhook add` (see [Webhooks](#webhooks)). The rule holds no URL and no key. Not available in `search --notify`. |
+| Webhook | `webhook://NAME` | `NAME` is a webhook saved with `satori webhook add` (see [Webhooks](#webhooks)). The rule holds no URL and no key. Not available in `search --notify`. |
 | Short form | `slack`, `email`, `discord`, `telegram`, `default`, or empty `scheme://` | Expanded from the user's `PATCH /settings` `notify` defaults at send time. |
 
 Multiple rules are allowed. Matching Slack, email, Discord, Telegram and webhook destinations are notified at the end of each finished execution (and on issue-status events when `watch` includes `issue-status`). Messages include pass/fail, fail counts, severity summary, and links to the job and report on `https://dashboard.satori.ci`.
@@ -241,7 +241,7 @@ settings:
 | `[issue-status]` | an issue is marked True Positive / TP (not on finish) |
 | `[issue-status, finish]` | both |
 
-An `issue-status` event happens when an issue (finding) of the execution is marked True Positive (`TP`), for example after `satori-v2 issue <id> status TP` or `satori-v2 issue <id> verify`. Other status changes (FP, investigating, etc.) do not notify. For these events:
+An `issue-status` event happens when an issue (finding) of the execution is marked True Positive (`TP`), for example after `satori issue <id> status TP` or `satori issue <id> verify`. Other status changes (FP, investigating, etc.) do not notify. For these events:
 
 - `result` is checked against the execution the issue belongs to.
 - `severity` is checked against the **issue's** severity, not the report totals. An issue without a severity does not match a rule that sets `severity`.
@@ -272,10 +272,10 @@ The message includes the issue title, the old and new status, the severity, the 
 
 ### CLI override: `--notify`
 
-On `satori-v2 run`, `--notify` is repeatable. When present, the CLI rules **replace** playbook `settings.notify` for that run (they do not merge).
+On `satori run`, `--notify` is repeatable. When present, the CLI rules **replace** playbook `settings.notify` for that run (they do not merge).
 
 ```sh
-satori-v2 run ./ \
+satori run ./ \
   --notify 'severity=blocker,critical,high,result=fail,to=slack://T00000000:C00000000' \
   --notify 'result=pass,to=slack://T00000000:C11111111' \
   --notify 'result=fail,to=email://security@example.com' \
@@ -294,7 +294,7 @@ Each value is a comma-separated `key=value` string:
 Notify only when a blocker, critical or high issue is marked True Positive:
 
 ```sh
-satori-v2 run ./ \
+satori run ./ \
   --notify 'watch=issue-status,severity=blocker,critical,high,result=fail,to=slack://T00000000:C00000000'
 ```
 
@@ -304,10 +304,10 @@ See also [Run command options](modes/run.md#execution-environment).
 
 ### Search: `--notify`
 
-On `satori-v2 search`, `--notify` is repeatable and takes a bare Slack, email, Discord, or Telegram URI (`slack://workspace:channel`, `email://user@example.com`, `discord://CHANNEL_ID`, or `telegram://CHAT_ID`), or one of the keywords `slack`, `email`, `discord`, `telegram` and `default` to use your [saved defaults](#satori-v2-settings). It is **not** a job rule: the API sends the **current page** of search results as a monospace table (Id, Playbook source, Status, Result, Created at), and still prints the table in the terminal.
+On `satori search`, `--notify` is repeatable and takes a bare Slack, email, Discord, or Telegram URI (`slack://workspace:channel`, `email://user@example.com`, `discord://CHANNEL_ID`, or `telegram://CHAT_ID`), or one of the keywords `slack`, `email`, `discord`, `telegram` and `default` to use your [saved defaults](#satori-settings). It is **not** a job rule: the API sends the **current page** of search results as a monospace table (Id, Playbook source, Status, Result, Created at), and still prints the table in the terminal.
 
 ```sh
-satori-v2 search --playbook satori://code/python/pyspector.yml \
+satori search --playbook satori://code/python/pyspector.yml \
   --notify slack://T00000000:C00000000 \
   --notify email://security@example.com \
   --notify discord://123456789012345678 \
@@ -332,7 +332,7 @@ See also [Search](modes/executions.md#search).
 To set up email notifications, use this command:
 
 ```sh
-satori-v2 settings email your@email.com
+satori settings email your@email.com
 ```
 
 ### Slack
@@ -352,8 +352,8 @@ Steps to Retrieve Workspace and Channel ID:
 Or via the CLI command: 
 
 ```sh
-satori-v2 settings slack_workspace TXXXXXXXXXX
-satori-v2 settings slack_channel CXXXXXXXXXX
+satori settings slack_workspace TXXXXXXXXXX
+satori settings slack_channel CXXXXXXXXXX
 ```
 
 ### Discord
@@ -370,14 +370,14 @@ To set up Discord notifications in Satori, you first need to obtain the Channel 
 2. Select Copy ID from the dropdown menu. The Channel ID is now copied to your clipboard.
 *Note: This method can be used to obtain IDs for text channels, voice channels, categories, and individual messages.*
 
-Once you have the Channel ID, use it in playbook `settings.notify` (or `satori-v2 run --notify`) as `discord://CHANNEL_ID`. Invite the Satori Discord bot to your server first:
+Once you have the Channel ID, use it in playbook `settings.notify` (or `satori run --notify`) as `discord://CHANNEL_ID`. Invite the Satori Discord bot to your server first:
 
 https://discord.com/api/oauth2/authorize?client_id=1038196776752128131&permissions=2048&scope=bot
 
 You can also configure a default channel in Satori Web or with the following command:
 
 ```sh
-satori-v2 settings discord CHANNEL_ID
+satori settings discord CHANNEL_ID
 ```
 
 ### Telegram
@@ -388,13 +388,13 @@ To set up Telegram notifications with Satori, follow these steps:
 ![Telegram Bot](img/notif_telegram_1.png)
 
 2. Obtain the Channel ID: access your channel via the web at Telegram Web. The Channel ID is the number that appears after the # in the URL (e.g., -15050500050).
-Once you have the Channel ID, use it in playbook `settings.notify` (or `satori-v2 run --notify`) as `telegram://CHAT_ID` (include the leading minus for channels). Invite `@satori_ci_bot` to the channel first.
+Once you have the Channel ID, use it in playbook `settings.notify` (or `satori run --notify`) as `telegram://CHAT_ID` (include the leading minus for channels). Invite `@satori_ci_bot` to the channel first.
 ![Telegram Channel ID](img/notif_telegram_2.png)
 
 You can also configure a default channel:
 
 ```sh
-satori-v2 settings telegram CHANNEL_ID
+satori settings telegram CHANNEL_ID
 ```
 
 ### Webhooks
@@ -402,7 +402,7 @@ satori-v2 settings telegram CHANNEL_ID
 A webhook sends a JSON event to a URL of yours when a rule matches, so that another system can react: an agent, an automation tool such as n8n, or your own service. You save the webhook once, with the headers its receiver asks for, and rules refer to it by name.
 
 ```sh
-satori-v2 webhook add grok https://example.com/hooks/satori \
+satori webhook add grok https://example.com/hooks/satori \
   --header 'Authorization: Bearer KEY'
 ```
 
@@ -418,11 +418,11 @@ The playbook only has the name, so it can be committed. The URL and the headers 
 
 | Command | Description |
 | --- | --- |
-| `satori-v2 webhook list` | List the saved webhooks (header names only) |
-| `satori-v2 webhook add NAME URL` | Save a webhook, or replace everything but its signing secret |
-| `satori-v2 webhook test NAME` | Send a `webhook.test` event now and print what the receiver answered |
-| `satori-v2 webhook rotate NAME` | Replace the signing secret and print the new one |
-| `satori-v2 webhook remove NAME` | Delete a webhook |
+| `satori webhook list` | List the saved webhooks (header names only) |
+| `satori webhook add NAME URL` | Save a webhook, or replace everything but its signing secret |
+| `satori webhook test NAME` | Send a `webhook.test` event now and print what the receiver answered |
+| `satori webhook rotate NAME` | Replace the signing secret and print the new one |
+| `satori webhook remove NAME` | Delete a webhook |
 
 All of them accept `--json`. `webhook test` exits with 1 when the event was not accepted.
 
@@ -456,7 +456,7 @@ Every delivery is a `POST` with this body, and the event type in the `X-Satori-E
 | --- | --- |
 | `execution.finished` | An execution finished and the rule matches |
 | `issue.status_changed` | An issue became a True Positive (`TP`) and the rule has `watch: [issue-status]` (see [Watching issue status](#watching-issue-status)) |
-| `webhook.test` | You ran `satori-v2 webhook test NAME` |
+| `webhook.test` | You ran `satori webhook test NAME` |
 
 `execution.finished`:
 
@@ -519,7 +519,7 @@ from standardwebhooks import Webhook
 event = Webhook("whsec_...").verify(request_body, request_headers)  # raises if invalid
 ```
 
-A receiver that can't verify signatures ignores these headers and relies on the header you saved, such as `Authorization`. If the secret leaks, `satori-v2 webhook rotate NAME` replaces it at once.
+A receiver that can't verify signatures ignores these headers and relies on the header you saved, such as `Authorization`. If the secret leaks, `satori webhook rotate NAME` replaces it at once.
 
 #### Delivery
 
@@ -533,19 +533,19 @@ A receiver that can't verify signatures ignores these headers and relies on the 
 An agent that takes a bearer key and any JSON, such as a Grok Bot routine with a webhook trigger:
 
 ```sh
-satori-v2 webhook add grok ROUTINE-URL --header 'Authorization: Bearer KEY'
+satori webhook add grok ROUTINE-URL --header 'Authorization: Bearer KEY'
 ```
 
 n8n, with a Webhook node that uses header authentication:
 
 ```sh
-satori-v2 webhook add n8n https://n8n.example.com/webhook/satori --header 'X-Api-Key: KEY'
+satori webhook add n8n https://n8n.example.com/webhook/satori --header 'X-Api-Key: KEY'
 ```
 
 A Claude Code scheduled task with an API trigger. It only reads the `text` field, as plain text, hence `--wrap text`:
 
 ```sh
-satori-v2 webhook add claude https://api.anthropic.com/v1/claude_code/routines/TRIGGER-ID/fire \
+satori webhook add claude https://api.anthropic.com/v1/claude_code/routines/TRIGGER-ID/fire \
   --header Authorization \
   --header 'anthropic-beta: experimental-cc-routine-2026-04-01' \
   --header 'anthropic-version: 2023-06-01' \
@@ -556,7 +556,7 @@ Agents usually limit how many runs a webhook starts per hour, so point them at r
 
 ### Datadog
 
-Datadog delivery is handled by the platform notification service. User notification defaults (`satori-v2 settings` / `PATCH /settings` `notify`) and playbook `settings.notify` rules do **not** currently support Datadog destinations — configure Slack, email, Discord, or Telegram instead.
+Datadog delivery is handled by the platform notification service. User notification defaults (`satori settings` / `PATCH /settings` `notify`) and playbook `settings.notify` rules do **not** currently support Datadog destinations — configure Slack, email, Discord, or Telegram instead.
 
 ## Report notifications
 

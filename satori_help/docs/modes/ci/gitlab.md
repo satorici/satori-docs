@@ -29,12 +29,12 @@ variables:
 SatoriCI:
   stage: build
   script:
-    - pip install git+https://github.com/satorici/cli-v2
-    - satori-v2 config token $SATORI_TOKEN
-    - satori-v2 run ./ --sync
+    - pip install satori-ci
+    - satori config token $SATORI_TOKEN
+    - satori run ./ --sync
 ```
 
-The CLI reads the `SATORI_TOKEN` environment variable directly, so the `satori-v2 config token $SATORI_TOKEN` step is optional as long as the variable is defined in the pipeline.
+The CLI reads the `SATORI_TOKEN` environment variable directly, so the `satori config token $SATORI_TOKEN` step is optional as long as the variable is defined in the pipeline.
 
 ![Script](img/gitlab_2.png)
 

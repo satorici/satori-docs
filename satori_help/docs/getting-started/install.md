@@ -42,12 +42,12 @@ The CLI interface is the best way to interact with Satori. New functionalities g
 Open your command line terminal and execute the following command to install the Satori CLI:
 
 ```console
-pip install git+https://github.com/satorici/cli-v2
+pip install satori-ci
 ```
 
 The CLI needs Python 3.10 or later. Two commands, [`issue ID verify`](../issues.md#verifying-an-issue) and `issue ID advisory --improve`, also need `git` and the [Claude Code](https://docs.anthropic.com/en/docs/claude-code) CLI (`claude`) on your `PATH`; nothing else does.
 
-The console script is named `satori-v2` so it can coexist with the v1 `satori` CLI. To update it later, run `satori-v2 update` (it reinstalls the CLI from git with pip).
+You can also install it with `uv tool install satori-ci`. The command is `satori`; to update it later, run `satori update`. It replaces the v1 CLI, which was published under the same name.
 
 ![PyPI install](img/install_1.png)
 
@@ -81,16 +81,16 @@ An API token from the v1 Profile page at [satori.ci](https://satori.ci/login) st
 Replace the placeholder `YOUR_TOKEN` on the next command with your Satori CI API Token:
 
 ```console
-satori-v2 config token YOUR_TOKEN
+satori config token YOUR_TOKEN
 ```
 
 ![Satori CLI Config Token](img/install_2.png)
 
 **Configuration**
 
-The token is stored in `~/.satori_credentials.yml`, one section per profile. `satori-v2 config token YOUR_TOKEN` writes to the `default` profile; use `--profile NAME` (e.g. `satori-v2 config token OTHERTOKEN --profile work`) to keep another token on a separate profile. `--profile` is accepted by `satori-v2 config` and by the commands that save the default organization (`organization ORG-ID use` and `organizations personal`); for any other command, select the profile with the `SATORI_PROFILE` environment variable. Run `satori-v2 config` to print the current configuration (the token is shown as `***`), or `satori-v2 config KEY` to print one value.
+The token is stored in `~/.satori_credentials.yml`, one section per profile. `satori config token YOUR_TOKEN` writes to the `default` profile; use `--profile NAME` (e.g. `satori config token OTHERTOKEN --profile work`) to keep another token on a separate profile. `--profile` is accepted by `satori config` and by the commands that save the default organization (`organization ORG-ID use` and `organizations personal`); for any other command, select the profile with the `SATORI_PROFILE` environment variable. Run `satori config` to print the current configuration (the token is shown as `***`), or `satori config KEY` to print one value.
 
-To set a GitHub personal access token used by the platform (for example for advisory workflows), run `satori-v2 settings github YOUR_GITHUB_PAT` (or the alias `satori-v2 config pat YOUR_GITHUB_PAT`). Check the active profile, your name and email, and whether a PAT is configured with `satori-v2 whoami` or `satori-v2 settings github`.
+To set a GitHub personal access token used by the platform (for example for advisory workflows), run `satori settings github YOUR_GITHUB_PAT` (or the alias `satori config pat YOUR_GITHUB_PAT`). Check the active profile, your name and email, and whether a PAT is configured with `satori whoami` or `satori settings github`.
 
 The following environment variables are read directly and take precedence over the credentials file:
 
@@ -101,7 +101,7 @@ The following environment variables are read directly and take precedence over t
 Two more variables change where the CLI points, and are only needed for a non-default deployment:
 
 - `SATORI_DASHBOARD_URL`: the base URL of the dashboard links the CLI prints, such as report and advisory links (default: `https://dashboard.satori.ci`).
-- `SATORI_PLAYBOOKS_ENDPOINT`: the endpoint of the public playbooks catalog used by `satori-v2 playbooks` and `satori-v2 playbook satori://...` (default: the Satori catalog).
+- `SATORI_PLAYBOOKS_ENDPOINT`: the endpoint of the public playbooks catalog used by `satori playbooks` and `satori playbook satori://...` (default: the Satori catalog).
 
 ### Next Steps
 

@@ -38,7 +38,7 @@ settings:
   - https://github.com/satorici
   gallery:
   - https://files.catbox.moe/zz0pll.png
-  example: satori-v2 run ./ --playbook="satori://secrets/semgrep.yml" --report --output
+  example: satori run ./ --playbook="satori://secrets/semgrep.yml" --report --output
     
 install:
   semgrep:
@@ -85,7 +85,7 @@ To schedule playbook execution based on specific times or intervals, configure C
 
 These settings help automate playbook runs, ensuring timely and consistent execution based on your testing needs.
 
-In CLI v2, these settings are what turn a run into a monitor: when the playbook file passed to `satori-v2 run` contains `cron`, `rate` (or an already formatted `monitor` expression) under `settings`, the command creates a [monitor](../modes/monitor.md) instead of a one-off execution. There are no `--cron`/`--rate` command-line flags.
+In CLI v2, these settings are what turn a run into a monitor: when the playbook file passed to `satori run` contains `cron`, `rate` (or an already formatted `monitor` expression) under `settings`, the command creates a [monitor](../modes/monitor.md) instead of a one-off execution. There are no `--cron`/`--rate` command-line flags.
 
 ## Notification settings for execution results
 
@@ -112,17 +112,17 @@ settings:
 
 On a failing run, a rule with `severity` matches if **any** of those levels appears in the report. Rules without `severity` match on result alone.
 
-For a one-off override on `satori-v2 run`, use repeatable `--notify` (this **replaces** playbook `notify` for that run):
+For a one-off override on `satori run`, use repeatable `--notify` (this **replaces** playbook `notify` for that run):
 
 ```sh
-satori-v2 run ./ \
+satori run ./ \
   --notify 'result=fail,severity=high,critical,blocker,to=slack://T00000000:C00000000' \
   --notify 'result=fail,to=email://security@example.com' \
   --notify 'result=fail,to=discord://123456789012345678' \
   --notify 'result=fail,to=telegram://-15050500050'
 ```
 
-A rule can also send a JSON event to another system with `to: webhook://NAME`, where `NAME` is a [webhook](../notifications.md#webhooks) saved with `satori-v2 webhook add`.
+A rule can also send a JSON event to another system with `to: webhook://NAME`, where `NAME` is a [webhook](../notifications.md#webhooks) saved with `satori webhook add`.
 
 See [Notifications](../notifications.md#playbook-settings) for URI formats, severity names, and Slack/email/Discord/Telegram setup. Datadog URIs may appear in config but are not delivered from `settings.notify` yet.
 
@@ -153,7 +153,7 @@ settings:
   mitigation: "Use an anti DDoS service such as CloudFlare to prevent network attacks"
   count: 10
   timeout: 300
-  example: satori-v2 run satori://dos/siege.yml -d URL="satori.ci" --output
+  example: satori run satori://dos/siege.yml -d URL="satori.ci" --output
 
 install:
   update:
@@ -199,7 +199,7 @@ settings:
     saveOutput: False
 ```
 
-Both settings have command-line counterparts on `satori-v2 run`: `--delete-report` (equivalent to `saveReport: False`) and `--delete-output` (equivalent to `saveOutput: False`). The v1 flags `--save-report false` and `--save-output false` still work in CLI v2 but are deprecated and print a warning.
+Both settings have command-line counterparts on `satori run`: `--delete-report` (equivalent to `saveReport: False`) and `--delete-output` (equivalent to `saveOutput: False`). The v1 flags `--save-report false` and `--save-output false` still work in CLI v2 but are deprecated and print a warning.
 
 If no report format is specified, you can still access the report online using the CLI or Web interface.
 
@@ -232,11 +232,11 @@ An internal unredacted copy may still be stored for a future authorized `--unred
 You can also redact parameters at runtime using the CLI flag `--redacted`:
 
 ::: warning On development
-The `--redacted` flag of `satori-v2 run` is not available yet in CLI v2; use the `redacted` playbook setting above. The v1 syntax is kept here for reference.
+The `--redacted` flag of `satori run` is not available yet in CLI v2; use the `redacted` playbook setting above. The v1 syntax is kept here for reference.
 :::
 
 ```sh
-satori-v2 run playbook.yml -d API_KEY=secret --redacted API_KEY --sync
+satori run playbook.yml -d API_KEY=secret --redacted API_KEY --sync
 ```
 
 The playbook-level setting and the CLI flag serve the same purpose. Use the playbook setting when the parameters are always sensitive, and the CLI flag when you want to redact on a case-by-case basis.

@@ -8,38 +8,38 @@ Issues are created from the web dashboard (the *Triage* button of a report) and 
 
 | Command | Description |
 | --- | --- |
-| `satori-v2 issues` | List issues across all your executions (sorted by severity) |
-| `satori-v2 issues EXECUTION-ID` | List the issues of one execution |
-| `satori-v2 report EXECUTION-ID issues` | Same as `issues EXECUTION-ID` |
-| `satori-v2 issue ISSUE-ID` | Show one issue |
-| `satori-v2 issue ISSUE-ID status STATUS` | Set the issue status |
-| `satori-v2 issue ISSUE-ID exploitability VALUE --reason TEXT` | Set whether the issue is exploitable |
-| `satori-v2 issue ISSUE-ID comment BODY` | Add a comment to the issue |
-| `satori-v2 issue ISSUE-ID verify` | Verify the issue with Claude Code (TP/FP) |
-| `satori-v2 run PLAYBOOK --repo owner/repo --verify` | After a run finishes, verify every finding the same way |
-| `satori-v2 local PLAYBOOK --repo owner/repo --verify` | Run locally against a cloned repo, then verify every finding |
-| `satori-v2 issue ISSUE-ID advisory` | Create a draft GitHub security advisory from an issue |
-| `satori-v2 issue ISSUE-ID advisory --improve` | Rewrite the draft into a full report with Claude Code |
-| `satori-v2 issue ISSUE-ID advisory --publish` | Publish the draft advisory to GitHub |
-| `satori-v2 issue ISSUE-ID advisory --status` | Fetch the live GitHub advisory status |
-| `satori-v2 issue ISSUE-ID advisory --delete` | Delete the advisory |
-| `satori-v2 issue ISSUE-ID publish-issue` | Report the issue through a public GitHub issue that links to Satori |
-| `satori-v2 issue ISSUE-ID publish` | Report the issue as an advisory or as a public issue, whichever the repository takes |
-| `satori-v2 issue ISSUE-ID channel` | Print which of the two the repository takes |
-| `satori-v2 advisories` | List external issues (e.g. GitHub security advisories) you created |
-| `satori-v2 advisory ADVISORY-ID` | Show one external issue |
-| `satori-v2 advisory ADVISORY-ID edit` | Edit a draft advisory's title, description, severity or CVSS vector |
-| `satori-v2 advisory ADVISORY-ID visibility VISIBILITY` | Set the external issue visibility |
+| `satori issues` | List issues across all your executions (sorted by severity) |
+| `satori issues EXECUTION-ID` | List the issues of one execution |
+| `satori report EXECUTION-ID issues` | Same as `issues EXECUTION-ID` |
+| `satori issue ISSUE-ID` | Show one issue |
+| `satori issue ISSUE-ID status STATUS` | Set the issue status |
+| `satori issue ISSUE-ID exploitability VALUE --reason TEXT` | Set whether the issue is exploitable |
+| `satori issue ISSUE-ID comment BODY` | Add a comment to the issue |
+| `satori issue ISSUE-ID verify` | Verify the issue with Claude Code (TP/FP) |
+| `satori run PLAYBOOK --repo owner/repo --verify` | After a run finishes, verify every finding the same way |
+| `satori local PLAYBOOK --repo owner/repo --verify` | Run locally against a cloned repo, then verify every finding |
+| `satori issue ISSUE-ID advisory` | Create a draft GitHub security advisory from an issue |
+| `satori issue ISSUE-ID advisory --improve` | Rewrite the draft into a full report with Claude Code |
+| `satori issue ISSUE-ID advisory --publish` | Publish the draft advisory to GitHub |
+| `satori issue ISSUE-ID advisory --status` | Fetch the live GitHub advisory status |
+| `satori issue ISSUE-ID advisory --delete` | Delete the advisory |
+| `satori issue ISSUE-ID publish-issue` | Report the issue through a public GitHub issue that links to Satori |
+| `satori issue ISSUE-ID publish` | Report the issue as an advisory or as a public issue, whichever the repository takes |
+| `satori issue ISSUE-ID channel` | Print which of the two the repository takes |
+| `satori advisories` | List external issues (e.g. GitHub security advisories) you created |
+| `satori advisory ADVISORY-ID` | Show one external issue |
+| `satori advisory ADVISORY-ID edit` | Edit a draft advisory's title, description, severity or CVSS vector |
+| `satori advisory ADVISORY-ID visibility VISIBILITY` | Set the external issue visibility |
 
 ## Listing issues
 
 ```sh
-satori-v2 issues
-satori-v2 issues --status OPEN --severity high,critical
-satori-v2 issues --exploitability EXPLOITABLE
-satori-v2 issues --execution-id V1StGXR8Z5jdHi6BmyT2k --source TOOL --json
-satori-v2 issues V1StGXR8Z5jdHi6BmyT2k
-satori-v2 report V1StGXR8Z5jdHi6BmyT2k issues
+satori issues
+satori issues --status OPEN --severity high,critical
+satori issues --exploitability EXPLOITABLE
+satori issues --execution-id V1StGXR8Z5jdHi6BmyT2k --source TOOL --json
+satori issues V1StGXR8Z5jdHi6BmyT2k
+satori report V1StGXR8Z5jdHi6BmyT2k issues
 ```
 
 `issues` without an execution ID lists issues across all your executions. Pass an optional `EXECUTION-ID` argument (or `--execution-id`) to limit the list to one report. By default the list is sorted from highest severity to lowest; use `--order` to override that.
@@ -75,9 +75,9 @@ Each row shows the issue ID, which you then pass to `issue`, and the issue's [ex
 Statuses can be changed from the dashboard or from the CLI with `issue ISSUE-ID status`:
 
 ```sh
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j status investigating
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j status fixed
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j status fp --json
+satori issue Xk3pR9sT2vWq7LmN4bH8j status investigating
+satori issue Xk3pR9sT2vWq7LmN4bH8j status fixed
+satori issue Xk3pR9sT2vWq7LmN4bH8j status fp --json
 ```
 
 There is no fixed transition order.
@@ -96,20 +96,20 @@ Independently of its status, an issue records whether it can actually be exploit
 Set it with `issue ISSUE-ID exploitability`. `--reason` is required for every value except `UNKNOWN`, and is recorded in the issue's timeline:
 
 ```sh
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j exploitability EXPLOITABLE --reason "User input reaches os.system"
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j exploitability NOT_EXPLOITABLE --reason "Only called from tests" --json
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j exploitability UNKNOWN
+satori issue Xk3pR9sT2vWq7LmN4bH8j exploitability EXPLOITABLE --reason "User input reaches os.system"
+satori issue Xk3pR9sT2vWq7LmN4bH8j exploitability NOT_EXPLOITABLE --reason "Only called from tests" --json
+satori issue Xk3pR9sT2vWq7LmN4bH8j exploitability UNKNOWN
 ```
 
-Without `--json`, the CLI prints `Issue {ISSUE-ID} exploitability set to {VALUE}`. With `--json`, it prints the updated issue. Filter the list with `satori-v2 issues --exploitability VALUE`.
+Without `--json`, the CLI prints `Issue {ISSUE-ID} exploitability set to {VALUE}`. With `--json`, it prints the updated issue. Filter the list with `satori issues --exploitability VALUE`.
 
 [`verify`](#verifying-an-issue) also sets it, but never to `EXPLOITABLE`: its agents read the code and execute nothing. When the verdict is `TP` and the exploitability is still `UNKNOWN`, the issue is marked `INCONCLUSIVE` with the agents' evidence as the reason. A value already set, by a tool that reproduced the issue or by a person, is left as it is.
 
 ## Inspecting an issue
 
 ```sh
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j --json
+satori issue Xk3pR9sT2vWq7LmN4bH8j
+satori issue Xk3pR9sT2vWq7LmN4bH8j --json
 ```
 
 Shows the issue details: title, status, exploitability, severity, source, the execution it belongs to and, when set, the assignee. A **Snapshot** panel shows the assert or tool hit behind the issue (test path and assert name, or tool, check ID, file and line), and a **History** panel shows the timeline of status changes, comments and other events, with actor display names when available. With `--json`, the timeline is the `history` key of the issue object.
@@ -119,8 +119,8 @@ Shows the issue details: title, status, exploitability, severity, source, the ex
 Add a comment to an issue's timeline:
 
 ```sh
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j comment "Investigating this further"
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j comment "Looks like a false positive" --json
+satori issue Xk3pR9sT2vWq7LmN4bH8j comment "Investigating this further"
+satori issue Xk3pR9sT2vWq7LmN4bH8j comment "Looks like a false positive" --json
 ```
 
 Without `--json`, the CLI prints `Comment {id} added to issue {ISSUE-ID}`. With `--json`, it prints the created comment object.
@@ -130,7 +130,7 @@ Without `--json`, the CLI prints `Comment {id} added to issue {ISSUE-ID}`. With 
 `issue ISSUE-ID verify` uses [Claude Code](https://docs.anthropic.com/en/docs/claude-code) to decide whether the issue is a true positive (`TP`) or a false positive (`FP`):
 
 ```sh
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j verify
+satori issue Xk3pR9sT2vWq7LmN4bH8j verify
 ```
 
 The command clones the repository tied to the issue's execution and judges the issue with two Claude Code agents that read the code: an analyst and an adversary that argues the issue is a false positive. If they disagree, a third agent breaks the tie. The command then sets the issue status to `TP` or `FP`. The agents only read the code, so a `TP` is not proof of exploitation: when the exploitability is still `UNKNOWN`, it is marked `INCONCLUSIVE`, with the reason `Static review, not executed:` followed by the agents' evidence (the input source, the path to the sink and why it is reachable). An exploitability already set is not changed. An [advisory](#github-security-advisories) needs `EXPLOITABLE`: that comes from a tool that reproduced the issue, or from [`issue ISSUE-ID exploitability`](#exploitability) once you have confirmed it.
@@ -145,19 +145,19 @@ Requirements:
 
 The agents always use your local Claude Code login. The command ignores `ANTHROPIC_API_KEY`, `ANTHROPIC_BASE_URL` and `ANTHROPIC_MODEL`, so it never bills an API key or switches model.
 
-The command prints one line per issue: `finding ISSUE-ID: TP`, `FP` or `undecided`. When the agents reach no verdict (`undecided`), the issue status does not change. If Claude's usage limit is reached, run the command again to continue. To see which repository is cloned and where, add the root `--debug` flag: `satori-v2 --debug issue ISSUE-ID verify`.
+The command prints one line per issue: `finding ISSUE-ID: TP`, `FP` or `undecided`. When the agents reach no verdict (`undecided`), the issue status does not change. If Claude's usage limit is reached, run the command again to continue. To see which repository is cloned and where, add the root `--debug` flag: `satori --debug issue ISSUE-ID verify`.
 
 To verify every finding after a run finishes, use `--verify` on `run` or `local` (same Claude flow, one clone for the whole batch):
 
 ```sh
-satori-v2 run PLAYBOOK --repo owner/repo --verify
-satori-v2 local PLAYBOOK --repo owner/repo --verify
+satori run PLAYBOOK --repo owner/repo --verify
+satori local PLAYBOOK --repo owner/repo --verify
 ```
 
 Add `--min-severity LEVEL` (`Blocker`, `Critical`, `High`, `Medium`, `Low`, `Info`) to verify only the findings at or above that severity:
 
 ```sh
-satori-v2 run PLAYBOOK --repo owner/repo --verify --min-severity High
+satori run PLAYBOOK --repo owner/repo --verify --min-severity High
 ```
 
 ## Automatic fix pull requests
@@ -189,7 +189,7 @@ The pull request is opened on a branch that starts with `satori/fix-ISSUE-ID`, a
 An issue found before its tool proved a fix has no fix to open a pull request with. If you have a JSSpector report that proves one, `import-jsspector-fix` attaches it to the existing issue, without running a new scan or creating a duplicate issue:
 
 ```sh
-satori-v2 issue ISSUE-ID import-jsspector-fix jsspector-report.json \
+satori issue ISSUE-ID import-jsspector-fix jsspector-report.json \
   --fingerprint FINGERPRINT --attestation peer-review.json
 ```
 
@@ -215,15 +215,15 @@ Then the fix is saved in the issue, as if the scan had proved it: asking for a f
 If the issue's execution is `PRIVATE`, creating the draft promotes it to `UNLISTED` so the report link embedded in the advisory is reachable by anyone who can open the advisory.
 
 ```sh
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j advisory
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j advisory --json
+satori issue Xk3pR9sT2vWq7LmN4bH8j advisory
+satori issue Xk3pR9sT2vWq7LmN4bH8j advisory --json
 ```
 
 To publish the draft to GitHub as a security advisory in the repository of the execution, use `--publish`. The command prints the advisory URL (the `GHSA-...` identifier if no URL is available):
 
 ```sh
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j advisory --publish
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j advisory --publish --json
+satori issue Xk3pR9sT2vWq7LmN4bH8j advisory --publish
+satori issue Xk3pR9sT2vWq7LmN4bH8j advisory --publish --json
 ```
 
 A repository that does not accept private vulnerability reports has no advisories, so `--publish` fails there and tells you to run [`issue ISSUE-ID publish`](#choosing-the-channel-automatically) instead. Nothing is sent to GitHub.
@@ -231,7 +231,7 @@ A repository that does not accept private vulnerability reports has no advisorie
 To delete the advisory (draft or published), use `--delete`:
 
 ```sh
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j advisory --delete
+satori issue Xk3pR9sT2vWq7LmN4bH8j advisory --delete
 ```
 
 The CLI prints `Advisory deleted`. If the advisory could not be closed on GitHub, it also prints a `WARNING` with the reason.
@@ -239,8 +239,8 @@ The CLI prints `Advisory deleted`. If the advisory could not be closed on GitHub
 To check the advisory's current state on GitHub (for example `triage`, `draft`, or `published`), use `--status`. This is a live lookup against GitHub; the advisory must already be published (have a remote `GHSA-…` id), and you need a GitHub personal access token configured via settings:
 
 ```sh
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j advisory --status
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j advisory --status --json
+satori issue Xk3pR9sT2vWq7LmN4bH8j advisory --status
+satori issue Xk3pR9sT2vWq7LmN4bH8j advisory --status --json
 ```
 
 Without `--json`, the CLI prints the status string. With `--json`, it prints `{"status": "…"}`.
@@ -253,15 +253,15 @@ Requirements:
 - The execution must belong to a `run --repo owner/repo`, a `local --repo owner/repo`, or to a scan of a single `owner/repo` repository. Executions that span several repositories are rejected.
 - The Satori GitHub Application must be installed and active on that repository.
 - Only one external issue can exist per finding. Running `advisory` again for an issue that already has a draft or published advisory returns the existing one instead of creating a second one.
-- To publish, the draft needs a severity and a [CVSS 4.0 vector](#cvss) whose severity matches it, and you need a GitHub personal access token configured (`satori-v2 config pat TOKEN`).
+- To publish, the draft needs a severity and a [CVSS 4.0 vector](#cvss) whose severity matches it, and you need a GitHub personal access token configured (`satori config pat TOKEN`).
 
 ### Improving the draft with Claude Code
 
 The generated draft is a technical summary of the tool hit. `--improve` rewrites its title and description into a full report with Claude Code:
 
 ```sh
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j advisory --improve
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j advisory --improve --json
+satori issue Xk3pR9sT2vWq7LmN4bH8j advisory --improve
+satori issue Xk3pR9sT2vWq7LmN4bH8j advisory --improve --json
 ```
 
 The improved draft has:
@@ -278,7 +278,7 @@ It uses the same trust model as [`verify`](#verifying-an-issue): your local `cla
 
 `--improve` only works on a draft. It fails with `Could not improve this advisory` when the issue has no draft yet or the advisory is already published. If the API rejects the CVSS vector, the CLI saves the new title and description only and prints a warning: set the vector with [`edit`](#inspecting-and-updating-an-advisory) before publishing.
 
-Review the result with `satori-v2 advisory ADVISORY-ID` and adjust it with [`edit`](#inspecting-and-updating-an-advisory) before publishing.
+Review the result with `satori advisory ADVISORY-ID` and adjust it with [`edit`](#inspecting-and-updating-an-advisory) before publishing.
 
 ### CVSS
 
@@ -287,33 +287,33 @@ GitHub security advisories carry a [CVSS 4.0](https://www.first.org/cvss/v4-0/) 
 Set both with `--improve`, with [`advisory ADVISORY-ID edit`](#inspecting-and-updating-an-advisory), or from the advisory page in the dashboard:
 
 ```sh
-satori-v2 advisory 9aJ2kL5mN8pQ3rS6tU1vW edit --severity HIGH \
+satori advisory 9aJ2kL5mN8pQ3rS6tU1vW edit --severity HIGH \
   --cvss-vector "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
 ```
 
-`satori-v2 advisory ADVISORY-ID --json` includes `cvss_vector` and the computed `cvss_score`.
+`satori advisory ADVISORY-ID --json` includes `cvss_vector` and the computed `cvss_score`.
 
 ### End-to-end example
 
 ```sh
-satori-v2 run satori://code/trufflehog.yml --repo satorici/satori-cli --sync --report
-satori-v2 issues V1StGXR8Z5jdHi6BmyT2k
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j verify            # TP (static review)
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j exploitability EXPLOITABLE --reason "Reproduced: the key authenticates"
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j advisory          # create the draft
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j advisory --improve
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j advisory --publish
+satori run satori://code/trufflehog.yml --repo satorici/satori-cli --sync --report
+satori issues V1StGXR8Z5jdHi6BmyT2k
+satori issue Xk3pR9sT2vWq7LmN4bH8j verify            # TP (static review)
+satori issue Xk3pR9sT2vWq7LmN4bH8j exploitability EXPLOITABLE --reason "Reproduced: the key authenticates"
+satori issue Xk3pR9sT2vWq7LmN4bH8j advisory          # create the draft
+satori issue Xk3pR9sT2vWq7LmN4bH8j advisory --improve
+satori issue Xk3pR9sT2vWq7LmN4bH8j advisory --publish
 ```
 
 ### Listing advisories
 
-`satori-v2 advisories` lists the external issues you have already created (GitHub security advisories and related issues):
+`satori advisories` lists the external issues you have already created (GitHub security advisories and related issues):
 
 ```sh
-satori-v2 advisories
-satori-v2 advisories --execution-id V1StGXR8Z5jdHi6BmyT2k
-satori-v2 advisories --kind SECURITY_ADVISORY --provider GITHUB --order DESC
-satori-v2 advisories --json
+satori advisories
+satori advisories --execution-id V1StGXR8Z5jdHi6BmyT2k
+satori advisories --kind SECURITY_ADVISORY --provider GITHUB --order DESC
+satori advisories --json
 ```
 
 | Flag | Description |
@@ -331,8 +331,8 @@ Each row shows the advisory ID, which you then pass to `advisory`, the kind (adv
 ### Inspecting and updating an advisory
 
 ```sh
-satori-v2 advisory 9aJ2kL5mN8pQ3rS6tU1vW
-satori-v2 advisory 9aJ2kL5mN8pQ3rS6tU1vW --json
+satori advisory 9aJ2kL5mN8pQ3rS6tU1vW
+satori advisory 9aJ2kL5mN8pQ3rS6tU1vW --json
 ```
 
 Shows the advisory details: title, kind, provider, severity, visibility, the related execution and issue, and the external ID/URL on GitHub. It also prints the **Description** and a **History** timeline. With `--json`, the timeline is the `history` key.
@@ -340,9 +340,9 @@ Shows the advisory details: title, kind, provider, severity, visibility, the rel
 To edit a draft before you publish it (for example, to rewrite the generated text), use `edit`. Pass any of `--title`, the description (`--body` or `--description`, in Markdown), `--severity` and `--cvss-vector` (a CVSS 4.0 Base vector, see [CVSS](#cvss)). `--body-file FILE` reads the description from a file and takes precedence over `--body`:
 
 ```sh
-satori-v2 advisory 9aJ2kL5mN8pQ3rS6tU1vW edit --title "SQL injection in the search endpoint"
-satori-v2 advisory 9aJ2kL5mN8pQ3rS6tU1vW edit --body-file advisory.md
-satori-v2 advisory 9aJ2kL5mN8pQ3rS6tU1vW edit --severity HIGH --cvss-vector "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+satori advisory 9aJ2kL5mN8pQ3rS6tU1vW edit --title "SQL injection in the search endpoint"
+satori advisory 9aJ2kL5mN8pQ3rS6tU1vW edit --body-file advisory.md
+satori advisory 9aJ2kL5mN8pQ3rS6tU1vW edit --severity HIGH --cvss-vector "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
 ```
 
 The CLI prints `Advisory updated`. If the severity and the vector don't match, the update is rejected. You can only edit a draft: after the advisory is published to GitHub, its text cannot change.
@@ -350,10 +350,10 @@ The CLI prints `Advisory updated`. If the severity and the vector don't match, t
 To change who can see the advisory in Satori, set its visibility:
 
 ```sh
-satori-v2 advisory 9aJ2kL5mN8pQ3rS6tU1vW visibility public
-satori-v2 advisory 9aJ2kL5mN8pQ3rS6tU1vW visibility private
-satori-v2 advisory 9aJ2kL5mN8pQ3rS6tU1vW visibility unlisted
-satori-v2 advisory 9aJ2kL5mN8pQ3rS6tU1vW visibility contributors
+satori advisory 9aJ2kL5mN8pQ3rS6tU1vW visibility public
+satori advisory 9aJ2kL5mN8pQ3rS6tU1vW visibility private
+satori advisory 9aJ2kL5mN8pQ3rS6tU1vW visibility unlisted
+satori advisory 9aJ2kL5mN8pQ3rS6tU1vW visibility contributors
 ```
 
 | Visibility | Meaning |
@@ -382,8 +382,8 @@ See [Results](getting-started/execution-data.md) for the report commands and [Jo
 Some repositories do not accept private vulnerability reports, so a security advisory cannot be published to them. For those, `publish-issue` reports the issue through a regular GitHub issue instead:
 
 ```sh
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j publish-issue
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j publish-issue --json
+satori issue Xk3pR9sT2vWq7LmN4bH8j publish-issue
+satori issue Xk3pR9sT2vWq7LmN4bH8j publish-issue --json
 ```
 
 The command creates the draft if the issue has none, opens the GitHub issue and prints its URL.
@@ -403,8 +403,8 @@ The dashboard offers the same action as *Publish as issue*, on the report page a
 `publish` asks GitHub whether the repository accepts private vulnerability reports, and then reports the issue the way the repository takes it:
 
 ```sh
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j publish
-satori-v2 issue Xk3pR9sT2vWq7LmN4bH8j channel
+satori issue Xk3pR9sT2vWq7LmN4bH8j publish
+satori issue Xk3pR9sT2vWq7LmN4bH8j channel
 ```
 
 - If the repository accepts private reports, `publish` sends the security advisory, as `advisory --publish` does. The draft needs its severity and a matching CVSS 4.0 vector. If the draft is not ready the command fails. It does not open a public issue instead.
@@ -454,10 +454,10 @@ Templates are yours: they follow you to every [organization](organizations.md) a
 
 ### Listing the issues left to report
 
-`satori-v2 issues` filters on whether an issue has a report on GitHub and on whether its repository is public:
+`satori issues` filters on whether an issue has a report on GitHub and on whether its repository is public:
 
 ```sh
-satori-v2 issues --exploitability EXPLOITABLE --unreported --public-repo
+satori issues --exploitability EXPLOITABLE --unreported --public-repo
 ```
 
 | Option | Description |
@@ -465,14 +465,14 @@ satori-v2 issues --exploitability EXPLOITABLE --unreported --public-repo
 | `--reported` / `--unreported` | Only the issues with a report published to GitHub, or only the ones without. A draft counts as unreported |
 | `--public-repo` / `--private-repo` | Only the issues in a public repository, or only the ones in a known private one. Satori knows a repository is private only when the GitHub App is installed on it. An issue with no repository, such as one from a cloud scan, is in neither list |
 
-`satori-v2 issues` lists the issues of the active organization. On your personal account it lists only the issues you created, even when other users share the account's tenant.
+`satori issues` lists the issues of the active organization. On your personal account it lists only the issues you created, even when other users share the account's tenant.
 
 This is the same list as the **To report** tab of the dashboard's issues page, which also filters by the `TP` status by default. The tab shows the name of the active organization above the list; to change it, use the organization selector in the sidebar. To report a batch, list the issue IDs with `--json` and run `publish` for each one:
 
 ```sh
-satori-v2 issues --exploitability EXPLOITABLE --unreported --public-repo -q 25 --json \
+satori issues --exploitability EXPLOITABLE --unreported --public-repo -q 25 --json \
   | jq -r '.items[].id' \
-  | while read -r id; do satori-v2 issue "$id" publish; done
+  | while read -r id; do satori issue "$id" publish; done
 ```
 
 An issue has to be `TP` and `EXPLOITABLE` to be published, so the loop reports a failure for each issue that is not confirmed yet.
@@ -492,9 +492,9 @@ Opening the issues page syncs your reports with GitHub. The sync uses your own G
 From the CLI, `advisories` filters and orders on the same data:
 
 ```sh
-satori-v2 advisories --reported --last-word OTHER
-satori-v2 advisories --reported --state triage --order-by last_comment_at
-satori-v2 advisories --unreported
+satori advisories --reported --last-word OTHER
+satori advisories --reported --state triage --order-by last_comment_at
+satori advisories --unreported
 ```
 
 | Flag | Description |

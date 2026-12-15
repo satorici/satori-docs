@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc">
 <title id="title">Satori scan: one playbook run across every commit of a repository</title>
-<desc id="desc">A 17.5-second loop. A terminal runs satori-v2 scan acme/api satori://code/semgrep.yml -q 10 and prints Job 4127, type Scan, status Running. Below, a commit history timeline of the latest 10 commits of acme/api, oldest on the left and newest (HEAD) on the right. The same playbook, satori://code/semgrep.yml, travels across the timeline and runs on every commit: each node pulses blue while running, then turns green with a check (pass) or red with a cross (fail). Commits 1 to 3 pass; commits 4 to 6 (a41c9e2 feat: auth redirect, 5d73b18 refactor: session store, e902f6a feat: oauth login) fail, marked as a regression of 3 failing commits; commit 7 (7ac4d31 fix: XSS in auth) and the rest pass. A spotlight on a41c9e2, the first failure, shows assert semgrep.high assertStdoutNotContains ❯❯❱ failed with finding python.flask.security.xss.audit.explicit-unescape-with-markup in auth/views.py:42. A summary card reads Scan 4127 finished: 10 commits, 7 passed, 3 failed, broke in a41c9e2, fixed in 7ac4d31. Caption: One playbook. Every commit. See where assertions started failing in history.</desc>
+<desc id="desc">A 17.5-second loop. A terminal runs satori scan acme/api satori://code/semgrep.yml -q 10 and prints Job 4127, type Scan, status Running. Below, a commit history timeline of the latest 10 commits of acme/api, oldest on the left and newest (HEAD) on the right. The same playbook, satori://code/semgrep.yml, travels across the timeline and runs on every commit: each node pulses blue while running, then turns green with a check (pass) or red with a cross (fail). Commits 1 to 3 pass; commits 4 to 6 (a41c9e2 feat: auth redirect, 5d73b18 refactor: session store, e902f6a feat: oauth login) fail, marked as a regression of 3 failing commits; commit 7 (7ac4d31 fix: XSS in auth) and the rest pass. A spotlight on a41c9e2, the first failure, shows assert semgrep.high assertStdoutNotContains ❯❯❱ failed with finding python.flask.security.xss.audit.explicit-unescape-with-markup in auth/views.py:42. A summary card reads Scan 4127 finished: 10 commits, 7 passed, 3 failed, broke in a41c9e2, fixed in 7ac4d31. Caption: One playbook. Every commit. See where assertions started failing in history.</desc>
 <style>
 svg {
   --bg:#151f2c; --panel:#182433; --term:#111a26; --chip:#1d2b3d; --border:#2a3a50;
@@ -816,9 +816,9 @@ text { font-family: var(--sans); }
 <path d="M24 50 V32 a12 12 0 0 1 12 -12 H1244 a12 12 0 0 1 12 12 V50 Z" fill="var(--panel)"/>
 <line x1="24" y1="50" x2="1256" y2="50" stroke="var(--border)"/>
 <circle cx="44" cy="35" r="6" fill="#ff5f57"/><circle cx="62" cy="35" r="6" fill="#febc2e"/><circle cx="80" cy="35" r="6" fill="#28c840"/>
-<text x="640" y="40" font-size="13" text-anchor="middle" fill="var(--muted)">satori-v2 · scan</text>
+<text x="640" y="40" font-size="13" text-anchor="middle" fill="var(--muted)">satori · scan</text>
 <text x="44" y="80" class="mono" font-size="16" font-weight="700" fill="var(--blue)">$</text>
-<g class="rst"><text id="cmdText" x="64" y="80" class="mono" font-size="16" fill="var(--text)">satori-v2 scan <tspan fill="var(--green)">acme/api</tspan> <tspan fill="var(--blue)">satori://code/semgrep.yml</tspan> <tspan fill="#9fb6cf">-q 10</tspan></text></g>
+<g class="rst"><text id="cmdText" x="64" y="80" class="mono" font-size="16" fill="var(--text)">satori scan <tspan fill="var(--green)">acme/api</tspan> <tspan fill="var(--blue)">satori://code/semgrep.yml</tspan> <tspan fill="#9fb6cf">-q 10</tspan></text></g>
 <g transform="translate(64 63)"><g id="typer">
 <rect x="0" y="0" width="542.5" height="24" fill="var(--term)"/>
 <rect id="caret" x="1" y="2" width="9" height="20" fill="var(--text)"/>

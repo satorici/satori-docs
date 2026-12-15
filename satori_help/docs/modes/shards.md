@@ -53,17 +53,17 @@ Exclusions apply to IP addresses only. A domain or URL in `--exclude` has no eff
 
 ### Basic usage with files
 ```sh
-satori-v2 shards --shard 1/10 --input input.txt --exclude exclude.txt --results output.txt
+satori shards --shard 1/10 --input input.txt --exclude exclude.txt --results output.txt
 ```
 
 ### Direct CIDR input
 ```sh
-satori-v2 shards --shard 1/10 --input 0.0.0.0/24 --exclude 192.168.0.0/16 --results output.txt
+satori shards --shard 1/10 --input 0.0.0.0/24 --exclude 192.168.0.0/16 --results output.txt
 ```
 
 ### IP range processing
 ```sh
-satori-v2 shards --shard 1/10 --input 10.0.0.1-10.0.0.255 --exclude 10.0.0.1 --results output.txt
+satori shards --shard 1/10 --input 10.0.0.1-10.0.0.255 --exclude 10.0.0.1 --results output.txt
 ```
 
 ## Scan entire IPv4 range in seconds
@@ -72,5 +72,5 @@ To divide the entire IPv4 range (4.3 billion addresses) into 500 parts and proce
 
 ```sh
 printf '10.0.0.0/8\n172.16.0.0/12\n192.168.0.0/16\n' > private.txt
-satori-v2 shards --shard 1/500 --input 0.0.0.0/0 --exclude private.txt --results output.txt
+satori shards --shard 1/500 --input 0.0.0.0/0 --exclude private.txt --results output.txt
 ```

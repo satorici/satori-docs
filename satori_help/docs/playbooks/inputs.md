@@ -20,15 +20,15 @@ test:
 When running this playbook, you will need to pass a value for `${{WHAT}}` at execution, as it is not predefined in the playbook, with the next command `-d`:
 
 ```sh
-satori-v2 run .satori.yml  -d WHAT="Bye World" --report --output
+satori run .satori.yml  -d WHAT="Bye World" --report --output
 ```
 
 ![Parametrized inputs](img/inputs_0.png)
 
 You don't have to pass every value on each run:
 
-- `satori-v2 run` and `satori-v2 scan` read a variable from the environment variable with the same name when the playbook is a local file (`WHAT="Bye World" satori-v2 run .satori.yml`). `-d` wins over the environment.
-- Parameters and secrets that you save with `satori-v2 parameters` and `satori-v2 secrets` are applied to every new job, for your account or for one repository. See [Saved parameters and secrets](../notifications.md#saved-parameters-and-secrets).
+- `satori run` and `satori scan` read a variable from the environment variable with the same name when the playbook is a local file (`WHAT="Bye World" satori run .satori.yml`). `-d` wins over the environment.
+- Parameters and secrets that you save with `satori parameters` and `satori secrets` are applied to every new job, for your account or for one repository. See [Saved parameters and secrets](../notifications.md#saved-parameters-and-secrets).
 - An imported public playbook (`satori://...`) can define a default for one of its variables, even an empty one, so that it also runs when you pass nothing. A parameter or secret that the job receives with that name replaces the default.
 
 ## Defined within the playbook

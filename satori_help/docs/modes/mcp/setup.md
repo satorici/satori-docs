@@ -38,7 +38,7 @@ The token can run and read jobs, reports, findings, advisories and SSH sessions,
 
 On a machine without a browser, create a token under **API tokens** and run `login --paste`. It asks for the token without showing it. You can also pipe the token on stdin.
 
-You do not need the Satori CLI. If you use it, both share that file, so a token saved with `satori-v2 config token` works too. Add `--profile NAME` to `login` to save the token on another profile. `SATORI_TOKEN` and `SATORI_PROFILE` in the server's environment override the file (see [below](#ci-or-no-credentials-file)).
+You do not need the Satori CLI. If you use it, both share that file, so a token saved with `satori config token` works too. Add `--profile NAME` to `login` to save the token on another profile. `SATORI_TOKEN` and `SATORI_PROFILE` in the server's environment override the file (see [below](#ci-or-no-credentials-file)).
 
 ## Configure your agent
 

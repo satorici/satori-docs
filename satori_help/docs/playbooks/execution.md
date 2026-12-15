@@ -44,7 +44,7 @@ For more details on how assertions work, please refer to the [asserts](asserts.m
 By default every command runs after the previous one finishes. `setParallel: true` runs them at the same time:
 
 - **In a test**, the test's commands and their input combinations start together. With an input of 50 hosts, the 50 commands run at once.
-- **On local runs** (`satori-v2 local` and the MCP `run_local`), consecutive tests that have `setParallel` also run at the same time as each other. A test inherits the setting from its parents, so `setParallel: true` at the root of the playbook runs every test at once:
+- **On local runs** (`satori local` and the MCP `run_local`), consecutive tests that have `setParallel` also run at the same time as each other. A test inherits the setting from its parents, so `setParallel: true` at the root of the playbook runs every test at once:
 
 ```yml
 setParallel: true

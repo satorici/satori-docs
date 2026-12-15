@@ -2,7 +2,7 @@
 
 Satori uses AI in two places, both paid with your own provider account:
 
-- **Issue analysis**: the dashboard and `satori-v2` ask your chosen provider (Anthropic, OpenAI or OpenRouter) whether a finding is exploitable and how to fix it.
+- **Issue analysis**: the dashboard and `satori` ask your chosen provider (Anthropic, OpenAI or OpenRouter) whether a finding is exploitable and how to fix it.
 - **AI in official playbooks**: playbooks such as `satori://code/javascript/jsspector-ai.yml` ask a model for fixes while they run. They always go through OpenRouter and Satori's LLM proxy, within a budget per execution.
 
 Configure both in the dashboard, **Settings > AI Providers** (`https://dashboard.satori.ci/settings#ai`), or with `GET` / `PATCH /settings` under `ai`.
@@ -25,7 +25,7 @@ The card then shows the key's state, its limit, what it has spent and when it ex
 
 ### With a pasted key
 
-Create a key at [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys), preferably with a limit, then paste it in the OpenRouter row of **Settings > AI Providers** and choose **Save key**. You can also run `satori-v2 settings ai.openrouter sk-or-v1-...`, or call `PATCH /settings` with `ai.credentials.openrouter`. The card shows the same state, limit and usage as for an OAuth key.
+Create a key at [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys), preferably with a limit, then paste it in the OpenRouter row of **Settings > AI Providers** and choose **Save key**. You can also run `satori settings ai.openrouter sk-or-v1-...`, or call `PATCH /settings` with `ai.credentials.openrouter`. The card shows the same state, limit and usage as for an OAuth key.
 
 ### Disconnect
 
@@ -78,11 +78,11 @@ There is no monthly cap in Satori: many executions can add up to the key's limit
 
 ### Running an AI playbook on your machine
 
-A [local run](modes/run.md) (`satori-v2 local`) runs on your machine, so there is no proxy and no budget: `LLM_BASE_URL` and `LLM_API_KEY` point the playbook at any Anthropic-compatible endpoint. Set them in your environment rather than with `-d`, which stores parameters with the job:
+A [local run](modes/run.md) (`satori local`) runs on your machine, so there is no proxy and no budget: `LLM_BASE_URL` and `LLM_API_KEY` point the playbook at any Anthropic-compatible endpoint. Set them in your environment rather than with `-d`, which stores parameters with the job:
 
 ```bash
 export LLM_BASE_URL=https://openrouter.ai/api LLM_API_KEY=sk-or-...
-satori-v2 local ./ --playbook satori://code/javascript/jsspector-ai.yml -d MODEL=anthropic/claude-sonnet-5.5
+satori local ./ --playbook satori://code/javascript/jsspector-ai.yml -d MODEL=anthropic/claude-sonnet-5.5
 ```
 
 Leave `LLM_BASE_URL` unset to use Anthropic's API with an Anthropic key, or both unset to use your Claude Code login.

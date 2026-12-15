@@ -49,7 +49,7 @@ test:
 To execute this playbook and provide the required parameter, you would run the command:
 
 ```bash
-satori-v2 run params.yml -d WHAT="Hello World" --output
+satori run params.yml -d WHAT="Hello World" --output
 ```
 
 ![Run with params](img/run_2.png)
@@ -108,16 +108,16 @@ This same playbook can also be employed in CI/CD environments.
 You can execute on-demand public playbooks available in the Satori platform. You can see a list of the publicly available playbooks with: 
 
 ::: warning On development
-The `--public` flag of `satori-v2 playbooks` is not available yet in CLI v2. Use `satori-v2 playbooks` (optionally with `--json`) for now; the v1 syntax is kept here for reference.
+The `--public` flag of `satori playbooks` is not available yet in CLI v2. Use `satori playbooks` (optionally with `--json`) for now; the v1 syntax is kept here for reference.
 :::
 
 ```sh
-satori-v2 playbooks --public
+satori playbooks --public
 ```
 To run a public playbook, you can execute them passing parameters if required with `-d`:
 
 ```sh
-satori-v2 run satori://some/playbook.yml
+satori run satori://some/playbook.yml
 ```
 
 ![Run a public playbook with a parameter](img/run_4.png)
@@ -129,32 +129,32 @@ This allows you to leverage existing public playbooks that may already address y
 CLI v2 ships shortcuts for the most common code-analysis playbooks. Passing one of these aliases as the `SOURCE` runs the corresponding public playbook against the **current directory**:
 
 ```sh
-satori-v2 run semgrep     # same as: satori-v2 run ./ --playbook satori://code/semgrep.yml
-satori-v2 run pyspector   # same as: satori-v2 run ./ --playbook satori://code/python/pyspector_v2.yml
+satori run semgrep     # same as: satori run ./ --playbook satori://code/semgrep.yml
+satori run pyspector   # same as: satori run ./ --playbook satori://code/python/pyspector_v2.yml
 ```
 
-You can combine them with any other `run` option, for example `satori-v2 run semgrep --report --output`.
+You can combine them with any other `run` option, for example `satori run semgrep --report --output`.
 
 ## Run Locally
 
 You can execute the playbook named `hello.yml` locally, just as you would run it remotely. This allows you to verify that your playbook functions correctly in your local environment, and Satori will confirm the assertion results. Here’s how you can run it locally:
 
 ```sh
-satori-v2 local hello.yml --sync
+satori local hello.yml --sync
 ```
 ![Run locally sync and async](img/run_local.png)
 
-`satori-v2 local` accepts a subset of the `run` options: `-p/--playbook`, `-d/--data`, `--split`, `-df/--data-file`, `--timeout`, `--run`, `--visibility`, `-t/--tag`, `-o/--output`, `--report`, `--issues`, `--repo`, `--verify`, `--min-severity` and `-s/--sync`, plus its own `--changed` and `--since` (see below).
+`satori local` accepts a subset of the `run` options: `-p/--playbook`, `-d/--data`, `--split`, `-df/--data-file`, `--timeout`, `--run`, `--visibility`, `-t/--tag`, `-o/--output`, `--report`, `--issues`, `--repo`, `--verify`, `--min-severity` and `-s/--sync`, plus its own `--changed` and `--since` (see below).
 
-A local run is linked to a GitHub repository, so it gets that repository's [saved parameters](../notifications.md) and its findings can open GitHub issues. Without `--repo`, the repository is the `origin` remote of the git checkout the commands run in: the directory you pass (`satori-v2 local ./`), or the current directory when you pass a playbook file. Only `github.com` remotes count; outside a checkout the run has no repository. `--repo owner/repo` sets it explicitly, and also clones that repository and runs the playbook in the clone.
+A local run is linked to a GitHub repository, so it gets that repository's [saved parameters](../notifications.md) and its findings can open GitHub issues. Without `--repo`, the repository is the `origin` remote of the git checkout the commands run in: the directory you pass (`satori local ./`), or the current directory when you pass a playbook file. Only `github.com` remotes count; outside a checkout the run has no repository. `--repo owner/repo` sets it explicitly, and also clones that repository and runs the playbook in the clone.
 
 ### Run only what your changes affect
 
 While you (or a coding agent) iterate, running every check after each edit is slow. `--changed` runs a playbook narrowed to the files you changed:
 
 ```sh
-satori-v2 local .satori-llm.yml --changed              # uncommitted and untracked changes
-satori-v2 local .satori-llm.yml --since origin/main    # everything on your branch (implies --changed)
+satori local .satori-llm.yml --changed              # uncommitted and untracked changes
+satori local .satori-llm.yml --since origin/main    # everything on your branch (implies --changed)
 ```
 
 The CLI asks git which files changed since the ref (`HEAD` by default: staged, unstaged and untracked files; deleted files are left out) and passes them to the playbook as two parameters:
@@ -226,25 +226,25 @@ The command `screen -dm` is used to start a new detached `screen` session in the
 
 ## Advanced Run Command Options
 
-The `satori-v2 run` command provides extensive options for controlling execution behavior, environment configuration, and output handling.
+The `satori run` command provides extensive options for controlling execution behavior, environment configuration, and output handling.
 
 ### Playbook Selection and Data
 
 | Flag | Description | Example |
 | --- | --- | --- |
-| `-p, --playbook SOURCE` | Run a playbook other than the one in `SOURCE` (e.g. a public `satori://` playbook against a local directory) | `satori-v2 run ./ -p satori://code/semgrep.yml` |
-| `-d, --data KEY=VALUE` | Define a parameter and its value (repeatable). Multi-line values are split into one value per line | `satori-v2 run ./ -d API_KEY=secret -d HOST=example.com` |
-| `--split KEY=DELIMITER` | Split the value of parameter `KEY` on `DELIMITER` so each part becomes a separate input value (repeatable) | `satori-v2 run ./ -d HOSTS="a.com,b.com" --split HOSTS=,` |
-| `-df, --data-file KEY=PATH` | Load variable values from a file (repeatable). Each non-blank line becomes a value for `KEY` | `satori-v2 run ./ -df PAYLOAD=/path/to/data.txt` |
-| `-e, --env KEY VALUE` | Set an environment variable inside the execution container (repeatable) | `satori-v2 run ./ -e DEBUG 1 -e LANG C.UTF-8` |
-| `-t, --tag KEY VALUE` | Attach a tag to the job for later filtering (repeatable) | `satori-v2 run ./ -t team backend -t env staging` |
+| `-p, --playbook SOURCE` | Run a playbook other than the one in `SOURCE` (e.g. a public `satori://` playbook against a local directory) | `satori run ./ -p satori://code/semgrep.yml` |
+| `-d, --data KEY=VALUE` | Define a parameter and its value (repeatable). Multi-line values are split into one value per line | `satori run ./ -d API_KEY=secret -d HOST=example.com` |
+| `--split KEY=DELIMITER` | Split the value of parameter `KEY` on `DELIMITER` so each part becomes a separate input value (repeatable) | `satori run ./ -d HOSTS="a.com,b.com" --split HOSTS=,` |
+| `-df, --data-file KEY=PATH` | Load variable values from a file (repeatable). Each non-blank line becomes a value for `KEY` | `satori run ./ -df PAYLOAD=/path/to/data.txt` |
+| `-e, --env KEY VALUE` | Set an environment variable inside the execution container (repeatable) | `satori run ./ -e DEBUG 1 -e LANG C.UTF-8` |
+| `-t, --tag KEY VALUE` | Attach a tag to the job for later filtering (repeatable) | `satori run ./ -t team backend -t env staging` |
 
-**Parameters from the environment:** when the playbook is a local file or directory, `satori-v2 run` and `satori-v2 scan` fill each `${{NAME}}` variable of the playbook from the environment variable with the same name, if it is set. A value passed with `-d` wins. `satori-v2 local` does not do this.
+**Parameters from the environment:** when the playbook is a local file or directory, `satori run` and `satori scan` fill each `${{NAME}}` variable of the playbook from the environment variable with the same name, if it is set. A value passed with `-d` wins. `satori local` does not do this.
 
 ```sh
 export HOST=example.com
-satori-v2 run playbook.yml          # ${{HOST}} is example.com
-satori-v2 run playbook.yml -d HOST=other.com
+satori run playbook.yml          # ${{HOST}} is example.com
+satori run playbook.yml -d HOST=other.com
 ```
 
 **Sources:** besides a playbook file, a directory or a `satori://` URI, `SOURCE` can be a `.sh` script, which is uploaded and run with `sh`. When `SOURCE` is a directory, a `.satorignore` file in it lists the paths to leave out of the upload, one path prefix per line.
@@ -255,22 +255,22 @@ The following file/data flags are not available yet in CLI v2. The v1 syntax is 
 
 | Flag | Description | Example |
 | --- | --- | --- |
-| `-i, --include FILE` | Include additional files in the execution context (repeatable) *(on development)* | `satori-v2 run ./ -i config.yaml -i data.json` |
-| `--clone REPORT_ID` | Clone settings from an existing report *(on development)* | `satori-v2 run ./ --clone V1StGXR8Z5jdHi6BmyT2k` |
+| `-i, --include FILE` | Include additional files in the execution context (repeatable) *(on development)* | `satori run ./ -i config.yaml -i data.json` |
+| `--clone REPORT_ID` | Clone settings from an existing report *(on development)* | `satori run ./ --clone V1StGXR8Z5jdHi6BmyT2k` |
 
 ### Execution Environment
 
 | Flag | Description | Example |
 | --- | --- | --- |
-| `--cpu COUNT` | Set CPU units (256, 512, 1024, 2048, 4096, 8192, 16384) | `satori-v2 run ./ --cpu 2048` |
-| `--memory MB` | Set memory allocation in MB (512, 1024, 2048, 3072, 4096, 5120, 6144, 7168, 8192, 9216, 10240, 11264, 12288, 13312, 14336, 15360, 16384, 17408, 18432, 19456, 20480, 21504, 22528, 23552, 24576, 25600, 26624, 27648, 28672, 29696, 30720, 32768, 36864, 40960, 45056, 49152, 53248, 57344, 61440, 65536, 73728, 81920, 90112, 98304, 106496, 114688, 122880) | `satori-v2 run ./ --memory 2048` |
-| `--image IMAGE_NAME` | Specify custom Docker image | `satori-v2 run ./ --image ubuntu:22.04` |
-| `--timeout SECONDS` | Maximum execution time. Defaults to the playbook `settings.timeout` when set | `satori-v2 run ./ --timeout 600` |
-| `--expire EXPIRATION` | Expiration for the run and its data (e.g. `7 days`, `2 weeks`) | `satori-v2 run ./ --expire "7 days"` |
-| `--notify SPEC` | Notification rule for this run (repeatable). **Replaces** playbook `settings.notify`. Format: `to=slack://W:C`, `to=email://…`, `to=discord://CHANNEL`, `to=telegram://CHAT_ID`, or `to=webhook://NAME` (a [saved webhook](../notifications.md#webhooks)). Add `watch=issue-status` and/or `watch=finish` (default: finish only) | `satori-v2 run ./ --notify 'result=fail,to=telegram://-15050500050'` |
-| `-r, --region-filter REGION` | Restrict the execution to the given region(s) (repeatable) | `satori-v2 run ./ -r us-east-1 -r eu-west-1` |
-| `--visibility {public\|private\|unlisted}` | Set the visibility of the run (default: private) | `satori-v2 run ./ --visibility public` |
-| `--count NUMBER` | Number of parallel executions to launch (default: 1) | `satori-v2 run ./ --count 10` |
+| `--cpu COUNT` | Set CPU units (256, 512, 1024, 2048, 4096, 8192, 16384) | `satori run ./ --cpu 2048` |
+| `--memory MB` | Set memory allocation in MB (512, 1024, 2048, 3072, 4096, 5120, 6144, 7168, 8192, 9216, 10240, 11264, 12288, 13312, 14336, 15360, 16384, 17408, 18432, 19456, 20480, 21504, 22528, 23552, 24576, 25600, 26624, 27648, 28672, 29696, 30720, 32768, 36864, 40960, 45056, 49152, 53248, 57344, 61440, 65536, 73728, 81920, 90112, 98304, 106496, 114688, 122880) | `satori run ./ --memory 2048` |
+| `--image IMAGE_NAME` | Specify custom Docker image | `satori run ./ --image ubuntu:22.04` |
+| `--timeout SECONDS` | Maximum execution time. Defaults to the playbook `settings.timeout` when set | `satori run ./ --timeout 600` |
+| `--expire EXPIRATION` | Expiration for the run and its data (e.g. `7 days`, `2 weeks`) | `satori run ./ --expire "7 days"` |
+| `--notify SPEC` | Notification rule for this run (repeatable). **Replaces** playbook `settings.notify`. Format: `to=slack://W:C`, `to=email://…`, `to=discord://CHANNEL`, `to=telegram://CHAT_ID`, or `to=webhook://NAME` (a [saved webhook](../notifications.md#webhooks)). Add `watch=issue-status` and/or `watch=finish` (default: finish only) | `satori run ./ --notify 'result=fail,to=telegram://-15050500050'` |
+| `-r, --region-filter REGION` | Restrict the execution to the given region(s) (repeatable) | `satori run ./ -r us-east-1 -r eu-west-1` |
+| `--visibility {public\|private\|unlisted}` | Set the visibility of the run (default: private) | `satori run ./ --visibility public` |
+| `--count NUMBER` | Number of parallel executions to launch (default: 1) | `satori run ./ --count 10` |
 
 **Note:** when `--count` is greater than 1 and you also pass `--output` or `--live-output`, the CLI prints a warning and only the output of the **first** execution is shown. With `--report`, a summary table of all executions is shown instead of a single report.
 
@@ -278,19 +278,19 @@ The following file/data flags are not available yet in CLI v2. The v1 syntax is 
 
 CLI flags take precedence over the values defined in the playbook `settings:` section (`cpu`, `memory`, `image`, `timeout`). `--notify` replaces playbook `settings.notify` entirely when provided (it does not merge). See [Notifications](../notifications.md#playbook-settings).
 
-`--os {linux|windows}` selects the operating system of the execution container, for example `satori-v2 run ./ --os windows`. Like `--cpu` and `--memory`, it needs a PRO or ENTERPRISE plan.
+`--os {linux|windows}` selects the operating system of the execution container, for example `satori run ./ --os windows`. Like `--cpu` and `--memory`, it needs a PRO or ENTERPRISE plan.
 
 ::: warning On development
-`--storage` is not available yet as a `satori-v2 run` flag. The `storage` playbook setting still works. The v1 syntax is kept here for reference.
+`--storage` is not available yet as a `satori run` flag. The `storage` playbook setting still works. The v1 syntax is kept here for reference.
 :::
 
 | Flag | Description | Example |
 | --- | --- | --- |
-| `--storage GB` | Set storage allocation in GB *(on development)* | `satori-v2 run ./ --storage 50` |
+| `--storage GB` | Set storage allocation in GB *(on development)* | `satori run ./ --storage 50` |
 
 ### Scheduling and Monitoring
 
-In CLI v2 the schedule is defined **in the playbook**, not on the command line. When the playbook passed to `satori-v2 run` has a `settings.cron`, `settings.rate` or `settings.monitor` entry, the command creates a [monitor](monitor.md) instead of a one-off run:
+In CLI v2 the schedule is defined **in the playbook**, not on the command line. When the playbook passed to `satori run` has a `settings.cron`, `settings.rate` or `settings.monitor` entry, the command creates a [monitor](monitor.md) instead of a one-off run:
 
 ```yml
 settings:
@@ -304,20 +304,20 @@ test:
 ```
 
 ```sh
-satori-v2 run monitor.yml    # creates a monitor that runs every 10 minutes
+satori run monitor.yml    # creates a monitor that runs every 10 minutes
 ```
 
 Options such as `-d`, `-e`, `-t`, `-r`, `--cpu`, `--memory`, `--image`, `--os`, `--timeout` and `--visibility` are applied to the monitor as well. `--count` (above 1), `--notify`, `--expire`, `--files`, `--save-files`, `--delete-report` and `--delete-output` only apply to one-off runs: with a scheduled playbook the command fails with a usage error before creating anything. `--repo` and `--sync` are ignored. See [Monitor](monitor.md) for how to manage it afterwards.
 
 ::: warning On development
-The `--rate` and `--cron` flags of `satori-v2 run` are not available yet in CLI v2; use the playbook settings shown above. The v1 syntax is kept here for reference.
+The `--rate` and `--cron` flags of `satori run` are not available yet in CLI v2; use the playbook settings shown above. The v1 syntax is kept here for reference.
 :::
 
 | Flag | Description | Example |
 | --- | --- | --- |
-| `--rate EXPRESSION` | Create monitor with rate-based scheduling *(on development)* | `satori-v2 run ./ --rate "every 5 minutes"` |
-| `--cron EXPRESSION` | Create monitor with cron schedule *(on development)* | `satori-v2 run ./ --cron "0 * * * *"` |
-| `--count NUMBER` | Number of executions for monitor *(on development, `--count` currently applies to runs only)* | `satori-v2 run ./ --rate "every 5 minutes" --count 10` |
+| `--rate EXPRESSION` | Create monitor with rate-based scheduling *(on development)* | `satori run ./ --rate "every 5 minutes"` |
+| `--cron EXPRESSION` | Create monitor with cron schedule *(on development)* | `satori run ./ --cron "0 * * * *"` |
+| `--count NUMBER` | Number of executions for monitor *(on development, `--count` currently applies to runs only)* | `satori run ./ --rate "every 5 minutes" --count 10` |
 
 **Note:** `--rate` and `--cron` are mutually exclusive. Use one or the other to create scheduled monitors.
 
@@ -328,7 +328,7 @@ Use `--repo` to clone a GitHub repository at execution time and run a playbook a
 The format is `user/repo` (GitHub shorthand):
 
 ```sh
-satori-v2 run satori://secrets/all.yml --repo BonJarber/SecretsTest --report --output
+satori run satori://secrets/all.yml --repo BonJarber/SecretsTest --report --output
 ```
 
 This clones the `BonJarber/SecretsTest` repository and runs the secrets scanner against it.
@@ -336,54 +336,54 @@ This clones the `BonJarber/SecretsTest` repository and runs the secrets scanner 
 The playbook is optional. Without one, the run uses the root `.satori.yml` of the repository. You can give the repository with `--repo`, or as the `SOURCE` itself when no local path has that name:
 
 ```sh
-satori-v2 run --repo satorici/satori-cli --report      # the repository's own .satori.yml
-satori-v2 run satorici/satori-cli --report             # the same
-satori-v2 run satorici/satori-cli -p satori://code/semgrep.yml --report
+satori run --repo satorici/satori-cli --report      # the repository's own .satori.yml
+satori run satorici/satori-cli --report             # the same
+satori run satorici/satori-cli -p satori://code/semgrep.yml --report
 ```
 
-A directory `SOURCE` such as `./` is a playbook source, not the repository's: `satori-v2 run ./ --repo owner/repo` runs the `.satori.yml` of your current directory against the repository. If `SOURCE` and `--repo` name two different repositories, the CLI fails with `Conflicting repositories`.
+A directory `SOURCE` such as `./` is a playbook source, not the repository's: `satori run ./ --repo owner/repo` runs the `.satori.yml` of your current directory against the repository. If `SOURCE` and `--repo` name two different repositories, the CLI fails with `Conflicting repositories`.
 
-Under the hood, `satori-v2 run ... --repo owner/repo` creates a [scan](scan.md) job limited to the latest commit of the repository (the same as `satori-v2 scan owner/repo SOURCE -q 1`). The job is therefore listed by `satori-v2 scans` and can be managed with `satori-v2 scan ID`. `--sync`, `--output`, `--report`, `--stdout` and `--stderr` work as with a regular run; `--count` (above 1), `--files`, `--save-files`, `--delete-report`, `--delete-output`, `--expire` and `--notify` do not apply to repository runs: the command fails with a usage error before creating the scan. `--live-output` is ignored.
+Under the hood, `satori run ... --repo owner/repo` creates a [scan](scan.md) job limited to the latest commit of the repository (the same as `satori scan owner/repo SOURCE -q 1`). The job is therefore listed by `satori scans` and can be managed with `satori scan ID`. `--sync`, `--output`, `--report`, `--stdout` and `--stderr` work as with a regular run; `--count` (above 1), `--files`, `--save-files`, `--delete-report`, `--delete-output`, `--expire` and `--notify` do not apply to repository runs: the command fails with a usage error before creating the scan. `--live-output` is ignored.
 
 `--repo owner` (or `--repo "owner/*"`) runs the playbook on the latest commit of every repository of `owner` in a single scan job, using each repository's own `.satori.yml` when no playbook is given. `--output`, `--report`, `--stdout`, `--stderr`, `--issues` and `--verify` then show every execution, and skipped repositories are printed as warnings. Wildcards are only accepted through `--repo`, never as the positional `SOURCE`. See [Scan GitHub Account Repositories](scan.md#scan-github-account-repositories).
 
 ```sh
-satori-v2 run --repo satorici --sync
-satori-v2 run satori://code/trufflehog.yml --repo satorici --report
+satori run --repo satorici --sync
+satori run satori://code/trufflehog.yml --repo satorici --report
 ```
 
 You can also combine `--repo` with additional parameters:
 
 ```sh
-satori-v2 run satori://code/python/lint/ruff.yml --repo satorici/satori-cli --report --output
-satori-v2 run satori://code/go/gosec.yml --repo securego/gosec --report --output
-satori-v2 run satori://code/github/ghwfauditor.yml -d GITHUB_PAT="$GITHUB_PAT" --repo All-Hands-AI/OpenHands --report --output
+satori run satori://code/python/lint/ruff.yml --repo satorici/satori-cli --report --output
+satori run satori://code/go/gosec.yml --repo securego/gosec --report --output
+satori run satori://code/github/ghwfauditor.yml -d GITHUB_PAT="$GITHUB_PAT" --repo All-Hands-AI/OpenHands --report --output
 ```
 
 Pass secrets such as `GITHUB_PAT` from an environment variable (for example, `export GITHUB_PAT=...` in your shell or a CI secret) instead of typing the token directly on the command line, so it does not end up in your shell history.
 
 | Flag | Description | Example |
 | --- | --- | --- |
-| `--repo, --repository REPO` | Clone a GitHub repository and run the playbook (by default, the repository's root `.satori.yml`) against its latest commit | `satori-v2 run satori://code/semgrep.yml --repo user/repo --report --output` |
+| `--repo, --repository REPO` | Clone a GitHub repository and run the playbook (by default, the repository's root `.satori.yml`) against its latest commit | `satori run satori://code/semgrep.yml --repo user/repo --report --output` |
 
 ### Output and Report Control
 
 | Flag | Description | Example |
 | --- | --- | --- |
-| `-s, --sync` | Wait until the run finishes, showing its status | `satori-v2 run ./ --sync` |
-| `-o, --output` | Wait for the run and show the output of each command (stdout, stderr, return code, time) | `satori-v2 run ./ --output` |
-| `--live-output` | Stream the execution output while the run is in progress | `satori-v2 run ./ --live-output` |
-| `--report` | Wait for the run and show the report with the assertion results | `satori-v2 run ./ --report` |
-| `--issues` | Wait for the run and list issues for the execution (only when `--count` is 1) | `satori-v2 run ./ --issues` |
-| `--verify` | Wait for the run and verify every finding with Claude Code (TP/FP), same as `issue ID verify` for each finding. Requires a GitHub repository on the job (`--repo` / scan) | `satori-v2 run PLAYBOOK --repo owner/repo --verify` |
-| `--min-severity LEVEL` | With `--verify`, only verify findings at or above this severity (`Blocker`, `Critical`, `High`, `Medium`, `Low`, `Info`) | `satori-v2 run PLAYBOOK --repo owner/repo --verify --min-severity High` |
-| `--stdout` | Wait for the run and print the raw stdout of the execution | `satori-v2 run ./ --stdout` |
-| `--stderr` | Wait for the run and print the raw stderr of the execution | `satori-v2 run ./ --stderr` |
-| `-f, --files` | Wait for the run and download the files generated by the execution | `satori-v2 run ./ --files` |
-| `--save-files` | Keep the files generated by the execution on the platform without downloading them now (retrieve them later with `satori-v2 report ID files`) | `satori-v2 run ./ --save-files` |
-| `--delete-report` | Do not store the report on Satori servers | `satori-v2 run ./ --delete-report` |
-| `--delete-output` | Do not store the command output on Satori servers | `satori-v2 run ./ --delete-output` |
-| `--json` | Print the job information as JSON | `satori-v2 run ./ --json` |
+| `-s, --sync` | Wait until the run finishes, showing its status | `satori run ./ --sync` |
+| `-o, --output` | Wait for the run and show the output of each command (stdout, stderr, return code, time) | `satori run ./ --output` |
+| `--live-output` | Stream the execution output while the run is in progress | `satori run ./ --live-output` |
+| `--report` | Wait for the run and show the report with the assertion results | `satori run ./ --report` |
+| `--issues` | Wait for the run and list issues for the execution (only when `--count` is 1) | `satori run ./ --issues` |
+| `--verify` | Wait for the run and verify every finding with Claude Code (TP/FP), same as `issue ID verify` for each finding. Requires a GitHub repository on the job (`--repo` / scan) | `satori run PLAYBOOK --repo owner/repo --verify` |
+| `--min-severity LEVEL` | With `--verify`, only verify findings at or above this severity (`Blocker`, `Critical`, `High`, `Medium`, `Low`, `Info`) | `satori run PLAYBOOK --repo owner/repo --verify --min-severity High` |
+| `--stdout` | Wait for the run and print the raw stdout of the execution | `satori run ./ --stdout` |
+| `--stderr` | Wait for the run and print the raw stderr of the execution | `satori run ./ --stderr` |
+| `-f, --files` | Wait for the run and download the files generated by the execution | `satori run ./ --files` |
+| `--save-files` | Keep the files generated by the execution on the platform without downloading them now (retrieve them later with `satori report ID files`) | `satori run ./ --save-files` |
+| `--delete-report` | Do not store the report on Satori servers | `satori run ./ --delete-report` |
+| `--delete-output` | Do not store the command output on Satori servers | `satori run ./ --delete-output` |
+| `--json` | Print the job information as JSON | `satori run ./ --json` |
 
 **Deprecated:** `--save-report true|false` and `--save-output true|false` still work in CLI v2 but print a deprecation warning. They are the inverse of the new flags: `--save-report false` is equivalent to `--delete-report`, and `--save-output false` to `--delete-output`. The v1 `PATH` form (saving the report or output to a local file) is not supported.
 
@@ -393,17 +393,17 @@ The following output flags are not available yet in CLI v2. The v1 syntax is kep
 
 | Flag | Description | Example |
 | --- | --- | --- |
-| `--format {plain\|md}` | Set output format (plain text or Markdown) *(on development as a `run` flag; `--format {json\|md}` is available on the root command, `report ID output`, `output` and `execution output`)* | `satori-v2 run ./ --sync --output --format md` |
-| `--redacted PARAM` | Mark parameters as redacted in logs (repeatable) *(on development, use the `redacted` playbook setting)* | `satori-v2 run ./ --redacted API_KEY --redacted PASSWORD` |
-| `--test TEST_NAME` | Show only the output of a given test *(on development as a `run` flag; available on `report ID output --test`, `output --test` and `execution output ID --test`)* | `satori-v2 run ./ --output --test hello` |
-| `--name NAME` | Override the playbook name *(on development)* | `satori-v2 run ./ --name "Nightly build"` |
-| `--save-report {true\|false\|PATH}` | Save report to file or default location *(deprecated, see above)* | `satori-v2 run ./ --save-report true` |
-| `--save-output {true\|false\|PATH}` | Save command output to file *(deprecated, see above)* | `satori-v2 run ./ --save-output ./output.log` |
+| `--format {plain\|md}` | Set output format (plain text or Markdown) *(on development as a `run` flag; `--format {json\|md}` is available on the root command, `report ID output`, `output` and `execution output`)* | `satori run ./ --sync --output --format md` |
+| `--redacted PARAM` | Mark parameters as redacted in logs (repeatable) *(on development, use the `redacted` playbook setting)* | `satori run ./ --redacted API_KEY --redacted PASSWORD` |
+| `--test TEST_NAME` | Show only the output of a given test *(on development as a `run` flag; available on `report ID output --test`, `output --test` and `execution output ID --test`)* | `satori run ./ --output --test hello` |
+| `--name NAME` | Override the playbook name *(on development)* | `satori run ./ --name "Nightly build"` |
+| `--save-report {true\|false\|PATH}` | Save report to file or default location *(deprecated, see above)* | `satori run ./ --save-report true` |
+| `--save-output {true\|false\|PATH}` | Save command output to file *(deprecated, see above)* | `satori run ./ --save-output ./output.log` |
 
 ### Complete Example with Multiple Options
 
 ```sh
-satori-v2 run ./ \
+satori run ./ \
   -p satori://code/semgrep.yml \
   -d API_KEY=secret \
   -e DEBUG 1 \
@@ -431,7 +431,7 @@ This command runs the public Semgrep playbook against the current directory with
 The v1 example is kept below for reference; the flags marked above as on development (`-i`, `--format`, `--redacted`, `--save-report`) do not work yet in CLI v2:
 
 ```sh
-satori-v2 run ./ \
+satori run ./ \
   -d API_KEY=secret \
   -i config.yaml \
   --cpu 4 \

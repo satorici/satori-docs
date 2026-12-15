@@ -84,7 +84,7 @@ next:
 | `delete_webhook` | Delete a saved webhook; only when asked |
 | `list_organizations` | Your personal account and the organizations you belong to (id, name, plan, your role) and the active one. Personal accounts are named `Personal (owner)`, with `personal: true` and their `owner` |
 | `get_organization` | Name, plan and your role in an organization |
-| `use_organization` | Make every tool act on an organization (saved to the CLI config, like `satori-v2 organization ID use`) |
+| `use_organization` | Make every tool act on an organization (saved to the CLI config, like `satori organization ID use`) |
 | `use_personal_account` | Act on your own account again instead of an organization |
 | `create_organization` | Create an organization you own (your account must be ENTERPRISE); does not switch to it; only when asked |
 | `rename_organization` | Rename an organization (OWNER or ADMIN); only when asked |
@@ -99,7 +99,7 @@ next:
 | `list_ssh_sessions` | SSH sessions, newest first (paginated) |
 | `exec_in_session` | Run a shell command in a READY session; returns capped stdout/stderr/`return_code` (fresh shell each call) |
 | `stop_ssh_session` | Stop a session and release its container (async; poll with `get_ssh_session` until `FINISHED`) |
-| `ssh_into_execution` | Short-lived (5 min) SSH credentials for a **RUNNING** execution; MCP cannot host a TTY — give them to the user (`satori-v2 shell <id>`) |
+| `ssh_into_execution` | Short-lived (5 min) SSH credentials for a **RUNNING** execution; MCP cannot host a TTY — give them to the user (`satori shell <id>`) |
 
 All responses are size-capped. Prefer `get_execution_output` with a `test` filter (for example `cmd.0`) instead of requesting full logs. Tools that change shared state (`update_finding_status`, `update_finding`, `add_finding_comment`, `edit_finding_comment`, `delete_finding_comment`, `analyze_finding`, `analyze_execution`, `generate_finding_fix`, `open_finding_fix_pull_request`, `create_security_advisory`, `publish_security_advisory`, `publish_issue`, `update_advisory_visibility`, `delete_security_advisory`, `stop_scan`, `pause_scan`, `resume_scan`, `clean_scan`, `pause_monitor`, `resume_monitor`, `stop_monitor`, `clean_monitor`, `delete_job`, `delete_execution`, `delete_executions`, `update_execution_visibility`, `stop_run`, `stop_all_runs`, `create_monitor`, `update_advisory`, `save_parameter`, `save_secret`, `delete_parameter`, `delete_secret`, `save_webhook`, `test_webhook`, `rotate_webhook_secret`, `delete_webhook`, and the organization tools that create, rename, delete or change members) are meant to be used only when you ask for them. Always call `stop_ssh_session` when a sandbox is no longer needed.
 
@@ -115,7 +115,7 @@ All responses are size-capped. Prefer `get_execution_output` with a `test` filte
 
 Provide exactly one of `playbook_path` (local `.yml` / `.yaml` file), `playbook_yaml` (inline YAML) or `playbook_uri` (a catalog playbook such as `satori://code/python/pyspector_v2.yml`, see `list_playbooks`). Optional `repository` is an `owner/repo` from `list_repos`. With `wait` (default true), the tool polls until the job finishes or `wait_seconds` elapses (max 600); then call `get_execution` with the returned `execution_id`.
 
-The options of `satori-v2 run` are arguments too:
+The options of `satori run` are arguments too:
 
 | Argument | What it does |
 |---|---|
@@ -142,7 +142,7 @@ The options of `satori-v2 run` are arguments too:
 
 `run_local` executes the playbook's commands on the machine running the MCP server, with your user's privileges, and uploads the results to Satori, so the agent should only run playbooks you asked for or that it wrote for you. The working directory is `directory` (an existing local directory), or `repository` (`owner/repo`, shallow-cloned to a temporary directory), defaulting to the server's working directory. Without `repository`, the run is linked to the GitHub repository of that directory's git `origin` remote, if it has one, so it gets the repository's saved parameters. `run` limits execution to test paths with those prefixes, and `timeout_seconds` (default 300, max 3600) cancels the run when it elapses. It returns the same shape as `run_playbook`; read logs with `get_execution_output` and findings with `list_findings`. `tags` (key to value words) and `visibility` (`PUBLIC`, `PRIVATE` by default, or `UNLISTED`) work as in `run_playbook`.
 
-`changed=true` runs only what the local changes affect, like [`satori-v2 local --changed`](/modes/run#run-only-what-your-changes-affect): it passes the files changed since `since` (default `HEAD`: uncommitted and untracked) as `${{CHANGED_FILES}}` and the ref as `${{CHANGED_SINCE}}`, replacing the playbook's own defaults for them. It runs everything when nothing changed or a manifest, lockfile, tool configuration or playbook did. The result's `scope` says which (`mode` `changed` or `full`, the `files` and the `reason`). It needs `directory` or the server's working directory, not `repository`.
+`changed=true` runs only what the local changes affect, like [`satori local --changed`](/modes/run#run-only-what-your-changes-affect): it passes the files changed since `since` (default `HEAD`: uncommitted and untracked) as `${{CHANGED_FILES}}` and the ref as `${{CHANGED_SINCE}}`, replacing the playbook's own defaults for them. It runs everything when nothing changed or a manifest, lockfile, tool configuration or playbook did. The result's `scope` says which (`mode` `changed` or `full`, the `files` and the `reason`). It needs `directory` or the server's working directory, not `repository`.
 
 ### `recommend_playbook` notes
 
@@ -180,12 +180,12 @@ Agents can open a short-lived remote container, run commands in it, then tear it
 
 Use a sandbox to explore; prefer a playbook once the command line is settled. `run_playbook` is for repeatable cloud runs with asserts and findings; `run_local` runs on the machine hosting the MCP server. For an interactive human shell, see [Shell](/modes/shell).
 
-`ssh_into_execution` is separate: only when the user asks to debug a **RUNNING** execution. It returns `host`, `username` and a password token (about 5 minutes); it does not run commands itself. Have the user connect with `satori-v2 shell <execution_id>`.
+`ssh_into_execution` is separate: only when the user asks to debug a **RUNNING** execution. It returns `host`, `username` and a password token (about 5 minutes); it does not run commands itself. Have the user connect with `satori shell <execution_id>`.
 
 **Use cases**
 
 - Try commands and install deps before writing them into a playbook
 - Isolated dry-runs of security tools (`trivy`, `semgrep`, `nuclei`, `gitleaks`, and similar) without installing them on the laptop
 - Safe triage of samples or CVE reproductions in a throwaway container
-- Inspect a hung or failing **RUNNING** execution (`ssh_into_execution`, or CLI `satori-v2 shell EXECUTION-ID`)
+- Inspect a hung or failing **RUNNING** execution (`ssh_into_execution`, or CLI `satori shell EXECUTION-ID`)
 - Keep changed files after the session with `save_files` when you need artifacts

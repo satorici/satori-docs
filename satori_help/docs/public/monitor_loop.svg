@@ -655,7 +655,7 @@ text { font-family: var(--sans); }
 <rect x="568.5" y="172.5" width="687" height="457" rx="10" fill="none" stroke="var(--border)"/>
 <line x1="568" y1="208" x2="1256" y2="208" stroke="var(--border)"/>
 <circle cx="588" cy="190" r="5.5" fill="#ff5f57"/><circle cx="606" cy="190" r="5.5" fill="#febc2e"/><circle cx="624" cy="190" r="5.5" fill="#28c840"/>
-<text x="912.0" y="195" class="muted" font-size="13" text-anchor="middle">satori-v2 · monitor run</text>
+<text x="912.0" y="195" class="muted" font-size="13" text-anchor="middle">satori · monitor run</text>
 <g id="Rcode">
 <text x="590" y="236" font-size="16" font-weight="700" fill="var(--text)">Website Check</text><text x="714" y="236" class="mono" font-size="14" fill="var(--muted)">run #128 · 12:05 UTC</text>
 <line x1="590" y1="252" x2="1234" y2="252" stroke="var(--border)"/>

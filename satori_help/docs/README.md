@@ -8,7 +8,7 @@ Satori CI is an automated testing platform designed to validate the behavior of 
 
 Satori offers flexible execution options for your tests, allowing them to run either synchronously or asynchronously.
 
-- Use our [CLI tool](https://github.com/satorici/cli-v2), which will allow you to execute tests directly from your terminal installed with `pip install git+https://github.com/satorici/cli-v2`. The console script is named `satori-v2` so it can coexist with the v1 `satori` CLI.
+- Use our [CLI tool](https://github.com/satorici/cli-v2), which will allow you to execute tests directly from your terminal installed with `pip install satori-ci`. The command is `satori`.
 - Using the [Web](https://satori.ci) Interface, you can use our web interface to manage and execute your tests without any installation required.
 
 ## CI
@@ -27,26 +27,26 @@ All our tests are stored in what we call playbooks. You can check our online pla
 
 ## [Repositories](repo.md)
 
-We provide a comprehensive approach to testing code repositories on GitHub. Whether your repositories are attached to our CI process or not, you can perform tests on one or all of your repositories to assert their correctness (e.g., ensuring no passwords are stored, that software is being built and executed correctly, and that secure coding standards are followed). You can visualize the results using our [Web interface](https://satori.ci/repos/) or with our CLI (`satori-v2 repos`).
+We provide a comprehensive approach to testing code repositories on GitHub. Whether your repositories are attached to our CI process or not, you can perform tests on one or all of your repositories to assert their correctness (e.g., ensuring no passwords are stored, that software is being built and executed correctly, and that secure coding standards are followed). You can visualize the results using our [Web interface](https://satori.ci/repos/) or with our CLI (`satori repos`).
 
 ## [Monitor](modes/monitor.md)
 
 Monitors allow you to automate scheduled checks on systems, ensuring they function correctly over time.
 You can set your playbooks to run at regular intervals, defined by a time rate (e.g., '5 minutes')
-Monitors can be viewed via the [Web interface](https://www.satori.ci/monitors/), the CLI (`satori-v2 monitors`), or [Grafana](https://github.com/satorici/satori-plugin-grafana).
+Monitors can be viewed via the [Web interface](https://www.satori.ci/monitors/), the CLI (`satori monitors`), or [Grafana](https://github.com/satorici/satori-plugin-grafana).
 
 ## [Notifications](notifications.md)
 
-We offer a flexible notification system to keep your team updated about the status of your projects. Slack, email, Discord, and Telegram delivery are available today via playbook `settings.notify` or `satori-v2 run --notify`; Datadog configuration is documented in [Notifications](notifications.md#datadog).
+We offer a flexible notification system to keep your team updated about the status of your projects. Slack, email, Discord, and Telegram delivery are available today via playbook `settings.notify` or `satori run --notify`; Datadog configuration is documented in [Notifications](notifications.md#datadog).
 
 You can define these notifications in your playbook’s `settings.notify` list (and override them per run with `--notify`). Specify the conditions under which you want to be notified — on failure, on success, and optionally filtered by severity.
 
 ## [Reports](getting-started/execution-data.md)
 
 We process the *output* to generate *reports* based on the *files* that were produced. To help you track changes over time, we can highlight differences between consecutive reports. This feature is useful for identifying whether you are fixing existing bugs or introducing new ones.
-You can access your reports using on the [reports section of the Web](https://www.satori.ci/reports/) or with the CLI: `satori-v2 reports`.
+You can access your reports using on the [reports section of the Web](https://www.satori.ci/reports/) or with the CLI: `satori reports`.
 
-Failed assertions and tool results are also tracked as *issues*: list them with `satori-v2 issues`, see the issues of a report with `satori-v2 issues EXECUTION-ID` (or `satori-v2 report EXECUTION-ID issues`) and inspect one with `satori-v2 issue ISSUE-ID`.
+Failed assertions and tool results are also tracked as *issues*: list them with `satori issues`, see the issues of a report with `satori issues EXECUTION-ID` (or `satori report EXECUTION-ID issues`) and inspect one with `satori issue ISSUE-ID`.
 
 ## Support
 

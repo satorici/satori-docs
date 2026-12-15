@@ -9,7 +9,7 @@ You can view and manage your test reports using either the command line interfac
 To list all your reports from the command line, use the following command:
 
 ```sh
-satori-v2 reports
+satori reports
 ```
 
 ![CLI Reports](img/execution-data_1.png)
@@ -25,16 +25,16 @@ Both methods allow you to obtain the report IDs, which you can use to view singl
 In CLI v2 a *report* is the result of an **execution**. Executions belong to a **job** (a run, scan, monitor or local execution). You can list the executions of a single job by passing its ID, and filter by execution status:
 
 ```sh
-satori-v2 reports JOB-ID
-satori-v2 reports --status RUNNING
-satori-v2 reports --public --json
+satori reports JOB-ID
+satori reports --status RUNNING
+satori reports --public --json
 ```
 
 `--status` accepts `FINISHED`, `CANCELED`, `RUNNING` or `QUEUED`. See [Jobs, Executions & Output](../modes/executions.md) for the full job/execution model.
 
 ## Filtering Reports
 
-You can filter your reports using various parameters to narrow down the results with `satori-v2 reports search`:
+You can filter your reports using various parameters to narrow down the results with `satori reports search`:
 
 | Filter | Description |
 | --- | --- |
@@ -58,28 +58,28 @@ These parameters can be used to check and filter specific reports that you are l
 - Example: _"I want to see all failed reports of my scans"_
 
 ```sh
-satori-v2 reports search --job-type SCAN --report-status FAIL
+satori reports search --job-type SCAN --report-status FAIL
 ```
 
 - Example: *"I want to see a list of reports related to the playbook trufflehog"*
 
 ```sh
-satori-v2 reports search --playbook satori://code/trufflehog
+satori reports search --playbook satori://code/trufflehog
 ```
 
 - Example: *"I want to see the running executions of the job 4f9Kq2LmZ8xRt1VbN7cYd"*
 
 ```sh
-satori-v2 reports search --job-id 4f9Kq2LmZ8xRt1VbN7cYd --status RUNNING
+satori reports search --job-id 4f9Kq2LmZ8xRt1VbN7cYd --status RUNNING
 ```
 
-The same filters are accepted by `satori-v2 reports download`, `satori-v2 reports stop`, `satori-v2 reports delete` and by the top-level `satori-v2 search` command, which lets you act on everything that matches (download outputs, download reports, stop or delete). On `satori-v2 search` you can also pass `--notify slack://WORKSPACE:CHANNEL`, `--notify email://user@example.com`, `--notify discord://CHANNEL`, or `--notify telegram://CHAT_ID` to send the current page of results. See [Jobs, Executions & Output](../modes/executions.md#search) and [Search notify](../notifications.md#search-notify).
+The same filters are accepted by `satori reports download`, `satori reports stop`, `satori reports delete` and by the top-level `satori search` command, which lets you act on everything that matches (download outputs, download reports, stop or delete). On `satori search` you can also pass `--notify slack://WORKSPACE:CHANNEL`, `--notify email://user@example.com`, `--notify discord://CHANNEL`, or `--notify telegram://CHAT_ID` to send the current page of results. See [Jobs, Executions & Output](../modes/executions.md#search) and [Search notify](../notifications.md#search-notify).
 
 ::: warning On development
 The v1 filters `--repo`, `--result`, `--monitor`, `--execution` and `playbook-type` are not available in CLI v2. Use `--job-type`, `--job-id` and `--report-status` instead. The v1 syntax is kept here for reference:
 
 ```sh
-satori-v2 reports search --repo "satorici/*" --result fail
+satori reports search --repo "satorici/*" --result fail
 ```
 :::
 
@@ -88,7 +88,7 @@ satori-v2 reports search --repo "satorici/*" --result fail
 When dealing with a large number of results, such as reports, repositories, or monitors, we provide a pagination system to help you navigate through the data more efficiently. To access additional pages, use the `--page X` option, where `X` represents the page number you want to view, and `-q X` (`--quantity`, also `-l`/`--limit`) to set how many results are shown per page (default 10).
 
 ```sh
-satori-v2 reports --page 2 -q 20
+satori reports --page 2 -q 20
 ```
 
 ## Viewing a Single Report
@@ -96,7 +96,7 @@ satori-v2 reports --page 2 -q 20
 To view a specific report, specify the report ID as follows:
 
 ```sh
-satori-v2 report REPORT_ID
+satori report REPORT_ID
 ```
 
 ![CLI Report](img/execution-data_3.png)
@@ -110,23 +110,23 @@ Or on the web:
 This displays a summary of the execution data along with the command output and assertions applied.
 
 ```sh
-satori-v2 report REPORT_ID output
+satori report REPORT_ID output
 ```
 
 Or on the web:
 
 ![Web Report](img/execution-data_5.png)
 
-The same output is available with the shorter `satori-v2 output REPORT_ID` command, which also supports `--raw` to pipe the encoded results to stdout. See [Jobs, Executions & Output](../modes/executions.md#output).
+The same output is available with the shorter `satori output REPORT_ID` command, which also supports `--raw` to pipe the encoded results to stdout. See [Jobs, Executions & Output](../modes/executions.md#output).
 
 ## Issues
 
 Failed asserts and tool hits (semgrep, pyspector, etc.) can be listed as **issues**, sorted by severity. List all of them, or limit to one report:
 
 ```sh
-satori-v2 issues
-satori-v2 issues REPORT_ID
-satori-v2 report REPORT_ID issues
+satori issues
+satori issues REPORT_ID
+satori report REPORT_ID issues
 ```
 
 `issues REPORT_ID` and `report REPORT_ID issues` are equivalent. Issues can be filtered (`--status`, `--source`, `--severity`, `--order`), triaged with `issue ISSUE-ID status`, commented on with `issue ISSUE-ID comment`, and turned into a draft GitHub security advisory with `issue ISSUE-ID advisory` (then `--publish`); see [Issues](../issues.md).
@@ -161,7 +161,7 @@ You can configure the visibility of your results report with four settings to ma
 To set the visibility of a report, use the following command and specify the visibility level:
 
 ```sh
-satori-v2 report REPORT_ID visibility [private|contributors|unlisted|public]
+satori report REPORT_ID visibility [private|contributors|unlisted|public]
 ```
 These configurations provide flexible control over report access, allowing you to choose the visibility level that best suits your sharing needs.
 
@@ -188,23 +188,23 @@ links with numeric IDs (such as `/reports/42`) no longer work.
 If your execution generates files, you can download them using the CLI:
 
 ```sh
-satori-v2 report REPORT_ID files
+satori report REPORT_ID files
 ```
 
 ---
 
 ## Advanced Report Command Options
 
-The `satori-v2 report` command provides several options for viewing and managing execution results.
+The `satori report` command provides several options for viewing and managing execution results.
 
 ### Output Formatting
 
 | Flag | Description | Example |
 | --- | --- | --- |
-| `--json` | Print the report as JSON | `satori-v2 report ID --json` |
-| `--format {json\|md}` | Set output format (JSON or Markdown) | `satori-v2 report ID output --format md` |
-| `--test TEST_NAME` | Filter output for specific test (repeatable) | `satori-v2 report ID output --test my_test` |
-| `--unredacted` | Show unredacted parameters and secrets *(on development)* | `satori-v2 report ID --unredacted` |
+| `--json` | Print the report as JSON | `satori report ID --json` |
+| `--format {json\|md}` | Set output format (JSON or Markdown) | `satori report ID output --format md` |
+| `--test TEST_NAME` | Filter output for specific test (repeatable) | `satori report ID output --test my_test` |
+| `--unredacted` | Show unredacted parameters and secrets *(on development)* | `satori report ID --unredacted` |
 
 ::: warning On development
 `--unredacted` is not available yet in CLI v2. The v1 syntax is kept here for reference.
@@ -216,70 +216,70 @@ List the issues (failed asserts and tool hits) of a report, sorted by severity:
 
 | Command | Description | Example |
 | --- | --- | --- |
-| `issues` | List the issues of the report | `satori-v2 report ID issues` |
-| `issues --json` | List the issues as JSON | `satori-v2 report ID issues --json` |
+| `issues` | List the issues of the report | `satori report ID issues` |
+| `issues --json` | List the issues as JSON | `satori report ID issues --json` |
 
-The same list is available as `satori-v2 issues ID`. To create a draft GitHub security advisory from an issue use `satori-v2 issue ISSUE-ID advisory`, then publish it with `--publish` (see [Issues](../issues.md)).
+The same list is available as `satori issues ID`. To create a draft GitHub security advisory from an issue use `satori issue ISSUE-ID advisory`, then publish it with `--publish` (see [Issues](../issues.md)).
 
 ### GitHub Issue Creation
 
 ::: warning On development
-`satori-v2 report ID issue TEMPLATE_ID [--query --title]` is not available yet in CLI v2. The v1 syntax is kept here for reference. In v2, use `satori-v2 issue ISSUE-ID advisory` to create a draft GitHub security advisory from an issue, then `--publish` to publish it.
+`satori report ID issue TEMPLATE_ID [--query --title]` is not available yet in CLI v2. The v1 syntax is kept here for reference. In v2, use `satori issue ISSUE-ID advisory` to create a draft GitHub security advisory from an issue, then `--publish` to publish it.
 :::
 
 Create GitHub issues directly from report results:
 
 | Flag | Description | Example |
 | --- | --- | --- |
-| `issue TEMPLATE_ID` | Create issue using template *(on development)* | `satori-v2 report ID issue template_123` |
-| `--query "SEARCH"` | Filter with search query *(on development)* | `satori-v2 report ID issue template_123 --query "critical"` |
-| `--title "TITLE"` | Override issue title *(on development)* | `satori-v2 report ID issue template_123 --title "Security Issue"` |
+| `issue TEMPLATE_ID` | Create issue using template *(on development)* | `satori report ID issue template_123` |
+| `--query "SEARCH"` | Filter with search query *(on development)* | `satori report ID issue template_123 --query "critical"` |
+| `--title "TITLE"` | Override issue title *(on development)* | `satori report ID issue template_123 --title "Security Issue"` |
 
 ### Report Management
 
 | Command | Description | Example |
 | --- | --- | --- |
-| `status` | Get report execution status *(on development)* | `satori-v2 report ID status` |
-| `stop` | Stop the report while it is running | `satori-v2 report ID stop` |
-| `delete` | Delete report | `satori-v2 report ID delete` |
-| `visibility VALUE` | Set report visibility (`PUBLIC`, `PRIVATE`, `UNLISTED`, `CONTRIBUTORS`) | `satori-v2 report ID visibility unlisted` |
-| `files` | Download the files generated by the execution | `satori-v2 report ID files` |
+| `status` | Get report execution status *(on development)* | `satori report ID status` |
+| `stop` | Stop the report while it is running | `satori report ID stop` |
+| `delete` | Delete report | `satori report ID delete` |
+| `visibility VALUE` | Set report visibility (`PUBLIC`, `PRIVATE`, `UNLISTED`, `CONTRIBUTORS`) | `satori report ID visibility unlisted` |
+| `files` | Download the files generated by the execution | `satori report ID files` |
 
 ::: warning On development
-`satori-v2 report ID status` is not available yet in CLI v2. The v1 syntax is kept here for reference. In v2 the status is shown by `satori-v2 report ID`.
+`satori report ID status` is not available yet in CLI v2. The v1 syntax is kept here for reference. In v2 the status is shown by `satori report ID`.
 :::
 
-To stop a running report, use `satori-v2 report ID stop`. Stopping is asynchronous: the report moves to `CANCELED` once its container is torn down, so check it with `satori-v2 report ID`. To stop every running report of a job at once, use `satori-v2 search --job-id JOB-ID --stop` (see [Jobs, Executions & Output](../modes/executions.md)).
+To stop a running report, use `satori report ID stop`. Stopping is asynchronous: the report moves to `CANCELED` once its container is torn down, so check it with `satori report ID`. To stop every running report of a job at once, use `satori search --job-id JOB-ID --stop` (see [Jobs, Executions & Output](../modes/executions.md)).
 
 ### Complete Examples
 
 **View report output in Markdown format:**
 
 ```sh
-satori-v2 report V1StGXR8Z5jdHi6BmyT2k output --format md
+satori report V1StGXR8Z5jdHi6BmyT2k output --format md
 ```
 
 **View specific test output with unredacted secrets** *(on development)*:
 
 ```sh
-satori-v2 report V1StGXR8Z5jdHi6BmyT2k output --test integration_test --unredacted
+satori report V1StGXR8Z5jdHi6BmyT2k output --test integration_test --unredacted
 ```
 
 **List the issues of a report and create a GitHub advisory from one of them:**
 
 ```sh
-satori-v2 report V1StGXR8Z5jdHi6BmyT2k issues
-satori-v2 issue ISSUE_ID advisory
-satori-v2 issue ISSUE_ID advisory --publish
-satori-v2 advisories
-satori-v2 advisory ADVISORY_ID
-satori-v2 advisory ADVISORY_ID visibility private
+satori report V1StGXR8Z5jdHi6BmyT2k issues
+satori issue ISSUE_ID advisory
+satori issue ISSUE_ID advisory --publish
+satori advisories
+satori advisory ADVISORY_ID
+satori advisory ADVISORY_ID visibility private
 ```
 
 **Create GitHub issue from report** *(on development)*:
 
 ```sh
-satori-v2 report V1StGXR8Z5jdHi6BmyT2k issue template_123 \
+satori report V1StGXR8Z5jdHi6BmyT2k issue template_123 \
   --query "severity:critical" \
   --title "Critical Security Vulnerability Found"
 ```
@@ -287,7 +287,7 @@ satori-v2 report V1StGXR8Z5jdHi6BmyT2k issue template_123 \
 **Filter multiple tests:**
 
 ```sh
-satori-v2 report V1StGXR8Z5jdHi6BmyT2k output \
+satori report V1StGXR8Z5jdHi6BmyT2k output \
   --test unit_tests \
   --test integration_tests \
   --format md
