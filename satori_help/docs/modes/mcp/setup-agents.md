@@ -12,7 +12,7 @@ next:
 This page is written for an AI agent (Claude Code, Codex or Grok Build) that was asked to install the Satori MCP server. If you are a person, use [Setup](/modes/mcp/setup) instead, or paste this into your agent:
 
 ```text
-Install the Satori MCP server by following https://docs-v2.satori.ci/modes/mcp/setup-agents.md
+Install the Satori MCP server by following https://docs.satori.ci/modes/mcp/setup-agents.md
 ```
 
 Agent: do the steps in order. Use only the section for the agent you are.

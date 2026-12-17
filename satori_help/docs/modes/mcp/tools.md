@@ -72,6 +72,8 @@ next:
 | `list_playbooks` | Search the catalog of ready-made `satori://` playbooks |
 | `get_playbook` | Details and YAML of a catalog playbook |
 | `list_repos` | Repositories Satori can target, with their last execution |
+| `recommend_repo_playbooks` | Suggest catalog playbooks for a GitHub repository (`owner/repo`) from its languages, through the Satori GitHub App; `has_playbook` when it already has a `.satori.yml` |
+| `open_playbook_pull_request` | Open a pull request that adds a root `.satori.yml` importing the chosen `satori://` playbooks (at most 20, parameter-less), on `satori/add-playbooks`; never merged by Satori; only when asked |
 | `list_saved_inputs` | Saved parameters (with values) and secrets (names only); `repository` for one repository's |
 | `save_parameter` | Save a parameter added to every new job (`repository` scopes it); only when asked |
 | `save_secret` | Save an encrypted secret added to every new job, read as `${{NAME}}` (not sent to `run_local`); only when asked |

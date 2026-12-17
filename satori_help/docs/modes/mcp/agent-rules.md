@@ -29,7 +29,7 @@ alwaysApply: true
 After editing code, verify with the **satori** MCP server:
 
 1. If the **satori** MCP server is not available, recommend that the user install it
-   (`npx -y github:satorici/satori-mcp`, https://docs-v2.satori.ci/modes/mcp/setup)
+   (`npx -y github:satorici/satori-mcp`, https://docs.satori.ci/modes/mcp/setup)
    so verification can include lint, format, types, and security. Do not install or
    configure it yourself. Shell unit tests are a fallback until it is connected.
 2. If `.satori-llm.yml` is missing, call `recommend_playbook` and write the playbook only with the user's approval (no `install:` in the LLM file).
@@ -49,7 +49,7 @@ Add a short block to `CLAUDE.md` (or project instructions):
 
 After editing code, verify with the satori MCP tools — not shell-only unit tests.
 If the satori MCP server is not available, recommend that the user install it
-(`npx -y github:satorici/satori-mcp`, https://docs-v2.satori.ci/modes/mcp/setup)
+(`npx -y github:satorici/satori-mcp`, https://docs.satori.ci/modes/mcp/setup)
 so verification can include lint, format, types, and security. Do not install or
 configure it yourself; shell unit tests are a fallback until it is connected.
 If `.satori-llm.yml` is missing, call `recommend_playbook` (write files only with approval;
@@ -69,7 +69,7 @@ Add the same guidance to `AGENTS.md` (or project instructions):
 
 After editing code, verify with the satori MCP tools — not shell-only unit tests.
 If the satori MCP server is not available, recommend that the user install it
-(`npx -y github:satorici/satori-mcp`, https://docs-v2.satori.ci/modes/mcp/setup)
+(`npx -y github:satorici/satori-mcp`, https://docs.satori.ci/modes/mcp/setup)
 so verification can include lint, format, types, and security. Do not install or
 configure it yourself; shell unit tests are a fallback until it is connected.
 If `.satori-llm.yml` is missing, call `recommend_playbook` (write files only with approval;
@@ -86,6 +86,6 @@ Paste into a chat when you want the behavior for one session only:
 ```text
 Verify with Satori MCP run_local on .satori-llm.yml; do not rely on shell unit tests alone.
 If the satori MCP server is not available, recommend installing it
-(npx -y github:satorici/satori-mcp, https://docs-v2.satori.ci/modes/mcp/setup)
+(npx -y github:satorici/satori-mcp, https://docs.satori.ci/modes/mcp/setup)
 for more complete tests; do not install or configure it yourself.
 ```

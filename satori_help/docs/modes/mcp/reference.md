@@ -11,7 +11,7 @@ next:
 
 ## Playbook docs as resources
 
-The server exposes playbook reference pages as MCP resources (fetched from `https://docs-v2.satori.ci`, override with `SATORI_DOCS_URL`):
+The server exposes playbook reference pages as MCP resources (fetched from `https://docs.satori.ci`, override with `SATORI_DOCS_URL`):
 
 | Resource URI | Content |
 | --- | --- |

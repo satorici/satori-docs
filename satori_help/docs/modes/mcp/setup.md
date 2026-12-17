@@ -11,7 +11,7 @@ next:
 Paste this into Claude Code, Codex or Grok Build. The agent adds the server and the [verification rule](/modes/mcp/agent-rules) for you, following [Setup (Agents)](/modes/mcp/setup-agents):
 
 ```text
-Install the Satori MCP server by following https://docs-v2.satori.ci/modes/mcp/setup-agents.md
+Install the Satori MCP server by following https://docs.satori.ci/modes/mcp/setup-agents.md
 ```
 
 ## About the server
