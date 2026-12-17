@@ -13,17 +13,17 @@ The [agent rules](/modes/mcp/agent-rules) nudge the main agent to verify through
 
 Satori remains an MCP server — the subagent’s job is to drive the Satori MCP tools. Configure the `satori` server on the **parent** first ([Setup](/modes/mcp/setup#configure-your-agent)); subagents inherit MCP from the parent and cannot substitute their own server config.
 
-Formats differ by client. For Cursor and Claude Code, use markdown with YAML frontmatter. For Codex, use a standalone TOML file. Cursor also loads `.claude/agents/` and `.codex/agents/` for compatibility, but that path expects Cursor-style markdown, not Codex TOML — ship both a markdown file and a `.toml` if you want all three clients.
+Formats differ by client. For Grok Build and Claude Code, use markdown with YAML frontmatter. For Codex, use a standalone TOML file. Grok Build also loads `.claude/agents/` and `.codex/agents/` for compatibility, but that path expects Grok Build-style markdown, not Codex TOML — ship both a markdown file and a `.toml` if you want all three clients.
 
 | Client | Path | Format |
 | --- | --- | --- |
-| Cursor | `.cursor/agents/satori.md` (or `.claude/agents/satori.md`) | Markdown + YAML frontmatter |
+| Grok Build | `.cursor/agents/satori.md` (or `.claude/agents/satori.md`) | Markdown + YAML frontmatter |
 | Claude Code | `.claude/agents/satori.md` | Markdown + YAML frontmatter |
 | Codex | `.codex/agents/satori.toml` | TOML (`name`, `description`, `developer_instructions`) |
 
-### Cursor
+### Grok Build (formerly Cursor)
 
-Add `.cursor/agents/satori.md` (Cursor also loads the same file from `.claude/agents/`):
+Add `.cursor/agents/satori.md` (Grok Build also loads the same file from `.claude/agents/`):
 
 ````markdown
 ---
@@ -50,7 +50,7 @@ Invoke with `/satori` or by asking the agent to use the satori subagent after a 
 
 ### Claude Code
 
-Add `.claude/agents/satori.md` with the same content as the Cursor example (omit Claude-only frontmatter fields such as `tools` or `mcpServers` if you want the file to stay portable to Cursor).
+Add `.claude/agents/satori.md` with the same content as the Grok Build example (omit Claude-only frontmatter fields such as `tools` or `mcpServers` if you want the file to stay portable to Grok Build).
 
 ### Codex
 

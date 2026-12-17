@@ -9,7 +9,7 @@ next:
 
 # Setup (Agents)
 
-This page is written for an AI agent (Claude Code, Codex or Cursor) that was asked to install the Satori MCP server. If you are a person, use [Setup](/modes/mcp/setup) instead, or paste this into your agent:
+This page is written for an AI agent (Claude Code, Codex or Grok Build) that was asked to install the Satori MCP server. If you are a person, use [Setup](/modes/mcp/setup) instead, or paste this into your agent:
 
 ```text
 Install the Satori MCP server by following https://docs-v2.satori.ci/modes/mcp/setup-agents.md
@@ -47,7 +47,7 @@ codex mcp list
 codex mcp add satori -- npx -y github:satorici/satori-mcp
 ```
 
-### Cursor
+### Grok Build (formerly Cursor)
 
 Add the `satori` entry to `mcpServers` in `.cursor/mcp.json`. Create the file if it does not exist. Keep every other server that is already there.
 
@@ -81,7 +81,7 @@ Add the same block to `AGENTS.md` at the root of the project:
 
 <!--@include: ./agent-rules.md#markdown-rule-->
 
-### Cursor
+### Grok Build (formerly Cursor)
 
 Create `.cursor/rules/satori-verify.mdc` with this content:
 

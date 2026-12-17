@@ -2,7 +2,7 @@
 
 Satori is an automated testing platform that offers multiple ways to execute tests, allowing flexibility for different testing needs. You can run tests in the following modes:
 
-  - **MCP:** connect Cursor, Claude Code, or Codex to Satori through a local MCP server (`npx -y github:satorici/satori-mcp`).
+  - **MCP:** connect Grok Build, Claude Code, or Codex to Satori through a local MCP server (`npx -y github:satorici/satori-mcp`).
   - **On demand:** execute tests manually when needed.
   - **As part of a CI/CD process:** integrate automated tests into your CI/CD pipeline.
   - **Scheduled (also known as monitors):** set up tests to run at specific intervals, allowing continuous monitoring of your environments.

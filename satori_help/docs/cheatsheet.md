@@ -17,7 +17,7 @@ Commands marked *(on development)* are not available yet in CLI v2. Their v1 syn
 | `satori config organization ORG` | Act on the organization ORG (ID or name) by default in this profile. See [Organizations](/organizations.md) |
 | `satori config organization none` | Act on your own account again (`personal` works too) |
 | `satori whoami` | Show the active profile, your name and email, the selected organization (name and ID) and whether a GitHub PAT is configured |
-| `npx -y github:satorici/satori-mcp` | Run the Satori MCP server over stdio for AI agents (Cursor, Claude Code, Codex). See [MCP Setup](/modes/mcp/setup.md) |
+| `npx -y github:satorici/satori-mcp` | Run the Satori MCP server over stdio for AI agents (Grok Build, Claude Code, Codex). See [MCP Setup](/modes/mcp/setup.md) |
 | `satori width` | Show console width configuration for current profile *(on development)* |
 
 ## Global options & environment

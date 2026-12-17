@@ -8,7 +8,7 @@ next:
 
 ## Let your agent install it
 
-Paste this into Claude Code, Codex or Cursor. The agent adds the server and the [verification rule](/modes/mcp/agent-rules) for you, following [Setup (Agents)](/modes/mcp/setup-agents):
+Paste this into Claude Code, Codex or Grok Build. The agent adds the server and the [verification rule](/modes/mcp/agent-rules) for you, following [Setup (Agents)](/modes/mcp/setup-agents):
 
 ```text
 Install the Satori MCP server by following https://docs-v2.satori.ci/modes/mcp/setup-agents.md
@@ -16,7 +16,7 @@ Install the Satori MCP server by following https://docs-v2.satori.ci/modes/mcp/s
 
 ## About the server
 
-[`satori-mcp`](https://github.com/satorici/satori-mcp) is a local [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server over stdio. AI agents such as Claude Code, Codex, and Cursor can use it to run playbooks, inspect executions, and read findings through your existing Satori credentials. It runs straight from GitHub with `npx` (Node.js 22 or later), so there is nothing to install:
+[`satori-mcp`](https://github.com/satorici/satori-mcp) is a local [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server over stdio. AI agents such as Claude Code, Codex, and Grok Build can use it to run playbooks, inspect executions, and read findings through your existing Satori credentials. It runs straight from GitHub with `npx` (Node.js 22 or later), so there is nothing to install:
 
 ```console
 npx -y github:satorici/satori-mcp
@@ -82,7 +82,7 @@ args = ["-y", "github:satorici/satori-mcp"]
 
 Next: add the [Codex rule](/modes/mcp/agent-rules#codex) so the agent does not skip the Satori tests.
 
-### Cursor
+### Grok Build (formerly Cursor)
 
 In `.cursor/mcp.json` or global MCP settings:
 
@@ -94,12 +94,12 @@ In `.cursor/mcp.json` or global MCP settings:
 }
 ```
 
-Next: add the [Cursor rule](/modes/mcp/agent-rules#cursor) so the agent does not skip the Satori tests.
+Next: add the [Grok Build rule](/modes/mcp/agent-rules#grok-build-formerly-cursor) so the agent does not skip the Satori tests.
 
 ### CI or no credentials file
 
 In CI, or on machines where you cannot run `login`, pass the token in the agent's `env` block.
-Cursor, Claude Code (`.mcp.json`), and similar JSON configs:
+Grok Build, Claude Code (`.mcp.json`), and similar JSON configs:
 
 ```json
 {

@@ -13,7 +13,7 @@ MCP server `instructions` are soft guidance. Agents often fall back to a familia
 
 Prerequisite: a committed `.satori-llm.yml` (create or refresh it with `recommend_playbook`; checks only — install lives on CI `.satori.yml`). Prefer verifying with `run_local` on that file — baseline once before edits, then fix only failures that were not in the baseline. If a check fails because a tool or deps are missing, install on the host and re-run; do not add `install:` to `.satori-llm.yml`.
 
-### Cursor
+### Grok Build (formerly Cursor)
 
 Add `.cursor/rules/satori-verify.mdc`:
 
