@@ -10,10 +10,10 @@ Commands marked *(on development)* are not available yet in CLI v2. Their v1 syn
 | `satori install` | Guided onboarding: opens browser, saves token, installs CLI v2 *(on development)* |
 | `satori update` | Update to the latest version (reinstalls from git with pip; adds `--break-system-packages` on externally-managed Pythons) |
 | `satori config` | Show the current configuration (the token is masked) |
-| `satori config KEY` | Show one configuration value |
-| `satori config token "USERTOKEN"` | Configure your user token as your default profile |
-| `satori config token "TOKEN" --profile NAME` | Configure a token on a separate profile |
-| `satori config pat "GITHUB_PAT"` | Set your GitHub personal access token (alias of `satori settings github`) |
+| `satori config KEY` | Show one configuration value (the token is masked) |
+| `satori config token` | Configure your user token on your default profile. It asks for the token without echoing it, or reads it from a pipe (`pbpaste \| satori config token -`) |
+| `satori config token --profile NAME` | Configure a token on a separate profile |
+| `satori config pat` | Set your GitHub personal access token, asked for the same way (like `satori settings github`) |
 | `satori config organization ORG` | Act on the organization ORG (ID or name) by default in this profile. See [Organizations](/organizations.md) |
 | `satori config organization none` | Act on your own account again (`personal` works too) |
 | `satori whoami` | Show the active profile, your name and email, the selected organization (name and ID) and whether a GitHub PAT is configured |
