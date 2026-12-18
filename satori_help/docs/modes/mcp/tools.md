@@ -9,6 +9,8 @@ next:
 
 # Tools
 
+The [remote server](/modes/mcp/setup#use-it-from-claude-ai-remote-server) (`https://mcp.satori.ci/mcp`) has every tool below except `run_local` and `recommend_playbook`, and `use_organization` / `use_personal_account` answer that it cannot switch organizations.
+
 | Tool | Description |
 | --- | --- |
 | `whoami` | Active profile, API endpoint, notify email, and whether a GitHub PAT is configured |

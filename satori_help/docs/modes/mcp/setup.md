@@ -14,6 +14,19 @@ Paste this into Claude Code, Codex or Grok Build. The agent adds the server and 
 Install the Satori MCP server by following https://docs.satori.ci/modes/mcp/setup-agents.md
 ```
 
+## Use it from claude.ai (remote server)
+
+Web clients such as claude.ai connect to the hosted server at `https://mcp.satori.ci/mcp` with a Satori API token. Nothing runs on your machine.
+
+1. Create an API token in the [dashboard](https://dashboard.satori.ci/tokens), under **API tokens**. Give it the scopes for what Claude should do: every `read` scope to only look, and `write` on jobs, reports, findings, repositories and advisories to run playbooks, triage findings and open pull requests (`repos:write` opens the `.satori.yml` pull request). It expires after 90 days unless you choose otherwise, and can be limited to one organization.
+2. In claude.ai, open **Settings → Connectors → Add custom connector** and enter `https://mcp.satori.ci/mcp`.
+3. As the sign-in method choose **API key**, send it as `Authorization: Bearer`, paste the token and select **Add anyway**. claude.ai warns that the server uses OAuth: sign-in with OAuth is not available yet, so use the token.
+4. Ask Claude to "use Satori: run whoami and list my repos".
+
+The remote server has the same [tools](/modes/mcp/tools) as the local one except `run_local` and `recommend_playbook`, which need your machine. It does not switch organizations: it acts on your personal account, or on the organization the token is limited to.
+
+claude.ai keeps the token; revoke it under **API tokens** in the dashboard. A connector shared with a whole workspace acts as the token's owner for everyone, so each person should add their own. Any other MCP client that takes a remote server with a header (Claude Desktop, ChatGPT and others) uses the same URL and `Authorization: Bearer <token>`.
+
 ## About the server
 
 [`satori-mcp`](https://github.com/satorici/satori-mcp) is a local [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server over stdio. AI agents such as Claude Code, Codex, and Grok Build can use it to run playbooks, inspect executions, and read findings through your existing Satori credentials. It runs straight from GitHub with `npx` (Node.js 22 or later), so there is nothing to install:

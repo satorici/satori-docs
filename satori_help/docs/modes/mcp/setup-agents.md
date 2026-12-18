@@ -17,6 +17,8 @@ Install the Satori MCP server by following https://docs.satori.ci/modes/mcp/setu
 
 Agent: do the steps in order. Use only the section for the agent you are.
 
+If you are a web client such as claude.ai, these steps do not apply: point the user to [Use it from claude.ai](/modes/mcp/setup#use-it-from-claude-ai-remote-server), which they do in the client's settings with a Satori API token.
+
 ## 1. Check the prerequisites
 
 1. Run `node --version`. The server needs Node.js 22 or later. If it is older or missing, stop and tell the user.

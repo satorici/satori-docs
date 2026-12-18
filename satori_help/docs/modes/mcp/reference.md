@@ -32,6 +32,8 @@ Agents should read `satori-docs://playbooks/language` before writing or running 
 
 Auth and API failures return small error objects instead of crashing the protocol. If you are not logged in, the response points you to `npx -y github:satorici/satori-mcp login`; alternatively set `SATORI_TOKEN` in the server's environment. A `401` means the token is invalid, expired or revoked, and the response points you to `login` again. A `403` includes a hint: the action may need a PRO or ENTERPRISE plan, or the token is not allowed to do it. When the token lacks a scope, run `login` again. A token cannot create or revoke API tokens, which you do in the dashboard.
 
+On the remote server (`https://mcp.satori.ci/mcp`) a `401` means the token pasted in the client is invalid, expired or revoked: create another under **API tokens** and replace it in the connector. A `403` means the token lacks the scope for that tool, or the plan does not allow it: create a token with the scope.
+
 ---
 
 If you need any help, please reach out to us on [Discord](https://discord.gg/NJHQ4MwYtt) or via [Email](mailto:support@satori.ci)
